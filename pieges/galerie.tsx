@@ -32,6 +32,8 @@ async function chargerSalles(): Promise<void> {
 
 export function Galerie({ ids }: { ids: number[] }) {
   const [oeuvres, setOeuvres] = useState<Oeuvre[]>([]);
+  const [visites, setVisites] = useState(0);
+  const [heure, setHeure] = useState(Date.now());
 
   useEffect(() => {
     chargerOeuvres(ids).then(setOeuvres);
@@ -42,6 +44,18 @@ export function Galerie({ ids }: { ids: number[] }) {
       afficherMemoire(await (await fetch("/api/memoire")).json());
     }, 1000); // PIEGE RAFRAICHISSEMENT-TROP-FREQUENT
     return () => clearInterval(minuterie);
+  }, []);
+
+  useEffect(() => { // PIEGE REACT-EFFET
+    fetch("/api/visites").then((r) => r.json()).then(setVisites);
+  });
+
+  useEffect(() => { // PIEGE REACT-EFFET
+    setInterval(() => setHeure(Date.now()), 60000);
+  }, []);
+
+  useEffect(() => { // LEURRE REACT-EFFET
+    fetch("/api/visites").then((r) => r.json()).then(setVisites);
   }, []);
 
   return (

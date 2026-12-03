@@ -1,6 +1,6 @@
 ---
 name: greenskill-analyser
-description: Utiliser quand on demande « réduis la consommation de [une portion de code, une fonction, un fichier ou un dossier] », ou quand on demande d'analyser, d'auditer, de corriger ou d'optimiser du code (Python, JavaScript, C#, HTML) pour réduire son impact écologique et sa consommation de ressources (CPU, mémoire, entrées/sorties, requêtes SQL, réseau), ou quand on parle d'éco-conception, de sobriété ou de gaspillage dans le code. Détecte et corrige les structures qui surconsomment (ex. concaténation de chaînes dans une boucle au lieu d'un StringBuilder, appels de web service dans une boucle).
+description: Utiliser quand on demande « réduis la consommation de [une portion de code, une fonction, un fichier ou un dossier] », ou quand on demande d'analyser, d'auditer, de corriger ou d'optimiser du code (Python, JavaScript, TypeScript, React, C#, HTML) ou un composant React pour réduire son impact écologique et sa consommation de ressources (CPU, mémoire, entrées/sorties, requêtes SQL, réseau, rendus et requêtes répétés d'une page web), ou quand on parle d'éco-conception, de sobriété ou de gaspillage dans le code. Détecte et corrige les structures qui surconsomment (ex. concaténation de chaînes dans une boucle au lieu d'un StringBuilder, appels de web service dans une boucle).
 ---
 
 # GreenSkill Analyser — le restaurateur de code

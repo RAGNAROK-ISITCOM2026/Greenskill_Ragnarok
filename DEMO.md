@@ -70,10 +70,10 @@ open_source/.venv-microblog/Scripts/python mesures/bench_microblog_n1.py
 ```
 python mesures/cout_tokens.py --cherche "Réduis la consommation de la route explore"
 ```
-Ce qui s'affiche : `Skill(s) : greenskill-analyser`, `appels à l'IA : 17`, `dont hors relecture du cache : 66 641`.
+Ce qui s'affiche : `Skill(s) : greenskill-analyser`, `appels à l'IA : 17`, `dont hors relecture du cache : 70 206`, `coût équivalent API : 1.04 $`.
 
 Puis BILAN.md, section 5 :
-> « 66 641 tokens, environ 5 à 42 Wh selon les hypothèses sourcées. Rentable après **86 000 à 720 000 affichages** : 3 mois à 2 ans pour un site à 1 000 visites par jour. Et sur une petite liste, le skill a répondu « ne pas corriger » : jamais rentable. »
+> « 70 206 tokens (1,04 $ au tarif de l'API), environ 5 à 42 Wh selon les hypothèses sourcées. Ordre de grandeur : rentable après **86 000 à 720 000 affichages** : 3 mois à 2 ans pour un site à 1 000 visites par jour. Et sur une petite liste, le skill a répondu « ne pas corriger » : jamais rentable. »
 
 ### 1:55 – 2:00 · Conclusion
 > « Chaque problème découvert par l'IA devient une règle gratuite du détecteur. Le coût en tokens baisse à chaque utilisation. »
@@ -85,10 +85,11 @@ Puis BILAN.md, section 5 :
 | Tri Python | `_post.html:4 [ORM-PARESSEUX]` + 1 faux positif connu (`field.widget`) |
 | Tri C# | `ProfileReader.cs:38 [CHARGEMENT-EXCESSIF]` |
 | Preuve | 25 auteurs : 32 → 7 requêtes, 22,3 → 11,7 ms · 5 auteurs : 12 → 7 requêtes, 14,7 → 11,7 ms · HTML identique |
-| Coût | 66 641 tokens (17 appels), skill `greenskill-analyser` |
+| Coût | 70 206 tokens (17 appels, 1,04 $ au tarif de l'API), skill `greenskill-analyser` |
 | Rentabilité | 86 000 – 720 000 affichages (hypothèses : 0,3 – 2,5 Wh par appel, 20 W par cœur CPU) |
 
 ## Ce qu'il ne faut pas dire
 - Que le C# est corrigé ou mesuré : il est seulement **diagnostiqué**.
+- « 0 faux positif » sans préciser : c'est sur **nos** pièges ; sur microblog il y a 1 faux positif connu (`field.widget`).
 - Que les Wh sont mesurés : ce sont des **hypothèses sourcées** (BILAN.md, section 5).
 - Que le skill a été testé sur le sujet national (pas encore sorti au moment de cette démo).

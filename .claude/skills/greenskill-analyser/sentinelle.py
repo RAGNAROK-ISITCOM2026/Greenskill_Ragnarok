@@ -97,6 +97,61 @@ RE_REPETE = re.compile(r"\bsetInterval\s*\(")
 RE_FONCTION = re.compile(r"\bfunction\s+(\w+)")
 
 
+RE_EFFET = re.compile(r"\b(?:React\.)?useEffect\s*\(")
+RE_RESEAU_JS = re.compile(r"\bfetch\s*\(|\baxios\s*[.(]")
+
+
+def arguments(texte, debut):
+    """Renvoie les arguments de l'appel qui commence juste après la parenthèse ouvrante d'indice debut,
+    découpés aux virgules de premier niveau (les chaînes et les blocs imbriqués sont respectés)."""
+    profondeur, args, courant, guillemet, i = 0, [], "", None, debut
+    while i < len(texte):
+        c = texte[i]
+        if guillemet:
+            if c == "\\":
+                courant += texte[i:i + 2]
+                i += 2
+                continue
+            if c == guillemet:
+                guillemet = None
+        elif c in "\"'`":
+            guillemet = c
+        elif c in "([{":
+            profondeur += 1
+        elif c in ")]}":
+            if profondeur == 0:
+                return args + [courant]
+            profondeur -= 1
+        elif c == "," and profondeur == 0:
+            args.append(courant)
+            courant = ""
+            i += 1
+            continue
+        courant += c
+        i += 1
+    return args + [courant]
+
+
+def effets_react(fichier, lignes):
+    """REACT-EFFET : useEffect sans tableau de dépendances qui appelle le réseau (relancé à chaque rendu),
+    ou setInterval lancé dans un useEffect sans clearInterval (minuterie jamais arrêtée)."""
+    texte = "\n".join(lignes)
+    constats = []
+    for m in RE_EFFET.finditer(texte):
+        n = texte.count("\n", 0, m.start()) + 1
+        args = [a for a in arguments(texte, m.end()) if a.strip()]
+        if not args:
+            continue
+        corps = args[0]
+        if len(args) == 1 and RE_RESEAU_JS.search(corps):
+            constats.append(constat(fichier, n, "REACT-EFFET", "certain",
+                                    "useEffect sans tableau de dépendances : requête réseau relancée à chaque rendu"))
+        if "setInterval(" in corps.replace(" ", "") and "clearInterval" not in corps:
+            constats.append(constat(fichier, n, "REACT-EFFET", "certain",
+                                    "setInterval dans un useEffect sans clearInterval : minuterie jamais arrêtée"))
+    return constats
+
+
 def analyser_js(fichier):
     lignes = [re.sub(r"(^|\s)//.*$", "", l) for l in fichier.read_text(encoding="utf-8").splitlines()]
     pile, constats, appels_repetes, charts = [], [], set(), []
@@ -147,6 +202,7 @@ def analyser_js(fichier):
         if repetitif or fonction in appels_repetes:
             constats.append(constat(fichier, n, "GRAPHIQUE-RECREE", "certain",
                                     "Graphique recréé à chaque appel répété"))
+    constats += effets_react(fichier, lignes)
     return constats
 
 

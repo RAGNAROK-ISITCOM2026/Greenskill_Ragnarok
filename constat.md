@@ -293,3 +293,21 @@ Choix : l'interface **n'analyse pas** le code ; elle affiche le rapport de `sent
 | Non-régression | test_aveugle et aspnetcore-realworld : mêmes alertes |
 
 Limite : un vrai dossier de code nommé `build` ou `out` serait ignoré.
+
+---
+
+# Fiche REACT-EFFET et corrections de la revue (4 décembre, nuit)
+
+Pourquoi : le sujet national est en TypeScript + React, et aucune des 10 fiches ne visait un problème propre à React.
+- Nouvelle fiche `REACT-EFFET` dans `fiches.md` : `useEffect` sans tableau de dépendances qui appelle le réseau (relancé à chaque rendu) ; `setInterval` dans un `useEffect` sans `clearInterval`.
+- Nouvelle règle dans `sentinelle.py` (`effets_react`) : lit les arguments de `useEffect(...)` en respectant les parenthèses, accolades et chaînes.
+- `pieges/galerie.tsx` : 2 pièges et 1 leurre (`useEffect` avec `[]`) ajoutés à la fin du composant (les lignes des anciens pièges ne bougent pas).
+- `SKILL.md` : la description cite maintenant TypeScript, React et « composant React », pour que le skill se déclenche sur le sujet national.
+
+| Test | Résultat |
+|---|---|
+| `pieges/ --score` | **18/18**, 0 faux positif ; leurre `galerie.tsx:57` non signalé |
+| Non-régression | microblog 2 alertes, aspnetcore-realworld 3, flask-realworld 0, `atelier/` 11 : identiques à avant |
+| `cout_tokens.py --cherche "Réduis la consommation de la route explore"` | 70 206 tokens hors cache, 1 704 880 relus, 17 appels, **1,04 $** (session fermée ; 66 641 au premier comptage, session ouverte) |
+
+Limites : un `fetch` caché dans une fonction appelée par l'effet n'est pas vu ; la règle n'a pas été testée sur un vrai projet React. `livraison/rapport-exemple.json` n'a pas été régénéré (il ne contient pas REACT-EFFET) : l'interface doit d'abord connaître ce 11e identifiant.

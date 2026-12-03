@@ -21,7 +21,7 @@ Un restaurateur de musée ne repeint pas un tableau entier. Il **examine**, **do
 
 **Pourquoi un détecteur sans IA ?** C'est notre choix d'éco-conception, il n'est pas demandé par le défi. Le tri rapide est gratuit, et l'IA ne réfléchit que sur ce qui a été signalé.
 
-## Les 10 fiches (`fiches.md`)
+## Les 11 fiches (`fiches.md`)
 
 | Fiche | Gaspillage | Langage |
 |---|---|---|
@@ -35,6 +35,7 @@ Un restaurateur de musée ne repeint pas un tableau entier. Il **examine**, **do
 | GRAPHIQUE-RECREE | `new Chart(...)` à chaque rafraîchissement | JS/TS |
 | RAFRAICHISSEMENT-TROP-FREQUENT | `setInterval` de moins de 5 s | JS/TS |
 | CONNEXION-NON-REUTILISEE | Nouvelle connexion HTTP à chaque appel (`requests` sans `Session`, `new HttpClient()`) | Python, C# |
+| REACT-EFFET | `useEffect` sans tableau de dépendances qui appelle le réseau, ou `setInterval` sans `clearInterval` | React (JS/TS) |
 
 Chaque fiche contient une section **« Quand NE PAS corriger »**, pour éviter les corrections inutiles.
 
@@ -61,7 +62,7 @@ python .claude/skills/greenskill-analyser/bench_reseau_modele.py
 
 ## Interface web : lire le rapport du détecteur
 
-L'interface n'analyse pas le code elle-même : elle affiche le rapport de `sentinelle.py` (un seul détecteur, celui qui est testé à 16/16).
+L'interface n'analyse pas le code elle-même : elle affiche le rapport de `sentinelle.py` (un seul détecteur, celui qui est testé à 18/18).
 ```
 python .claude/skills/greenskill-analyser/sentinelle.py <dossier-du-projet> --json rapport.json
 ```
@@ -78,7 +79,7 @@ Format :
   ]
 }
 ```
-`fichier` est relatif au dossier analysé ; `fiche` est l'un des 10 identifiants de `fiches.md` ; `confiance` vaut `certain` ou `probable`.
+`fichier` est relatif au dossier analysé ; `fiche` est l'un des 11 identifiants de `fiches.md` (REACT-EFFET ajouté le 4 décembre : l'interface doit le connaître, sinon un rapport qui le contient sera refusé) ; `confiance` vaut `certain` ou `probable`.
 
 **Publier le rapport avec le site** (le jury le voit sans rien lancer) : écrire le rapport directement dans le dossier `public/` de l'interface Angular, puis reconstruire le site. À refaire chaque fois que le code analysé change.
 ```
@@ -102,7 +103,7 @@ Chaque réponse porte alors `X-Temps-ms` et `X-Requetes-SQL` (visibles dans l'on
 
 ## Bilan open source : coût en tokens vs gain
 
-Voir **[`BILAN.md`](BILAN.md)** : le skill testé à l'aveugle sur 3 projets open source (microblog, aspnetcore-realworld, flask-realworld). Exemple : microblog `/explore` passe de **32 à 7 requêtes SQL** par page (22 → 12 ms) pour ~67 000 tokens dépensés une fois, avec le seuil de rentabilité calculé (hypothèses sourcées).
+Voir **[`BILAN.md`](BILAN.md)** : le skill testé à l'aveugle sur 3 projets open source (microblog, aspnetcore-realworld, flask-realworld). Exemple : microblog `/explore` passe de **32 à 7 requêtes SQL** par page (22 → 12 ms) pour ~70 000 tokens dépensés une fois (1,04 $ au tarif de l'API), avec le seuil de rentabilité calculé (hypothèses sourcées).
 
 ## Relancer les preuves
 
@@ -146,7 +147,7 @@ Conditions : Python 3.10, Windows, SQLite en mémoire, données factices. Détai
 
 ## Tests
 
-- **Détecteur** (`--score` sur `pieges/`) : **16 pièges sur 16** trouvés (Python, JS, TypeScript/React, C#), 0 fausse alerte inattendue. Leurre `galerie.tsx:29` (2 salles fixes) signalé : l'IA doit dire « ne pas corriger ». Leurres : `galerie.js:24` signalé à tort en « certain » ; le leurre C# (`int total += v`) n'est pas signalé.
+- **Détecteur** (`--score` sur `pieges/`) : **18 pièges sur 18** trouvés (Python, JS, TypeScript/React, C#), 0 fausse alerte inattendue sur ces fichiers (écrits par nous ; sur microblog, 1 faux positif connu). Leurre `galerie.tsx:29` (2 salles fixes) signalé : l'IA doit dire « ne pas corriger ». Leurres : `galerie.js:24` signalé à tort en « certain » ; le leurre C# (`int total += v`) n'est pas signalé.
 - **Skill IA, test vraiment à l'aveugle** (fait avant l'ajout du C# et de CONNEXION-NON-REUTILISEE) (`test_aveugle/` : mêmes fichiers sans les réponses ; `constat.md`, `HANDOFF.md` et `pieges/` hors de portée) : **5/5**. Elle a lancé le détecteur, classé les 10 alertes, mis les 2 leurres en « ne pas corriger », demandé avant de modifier et mesuré ou écrit « non mesuré ». En plus, elle a trouvé seule un appel `requests` sans `Session`, un risque XSS et 2 bugs.
 
 ## Contenu du dossier
@@ -154,7 +155,7 @@ Conditions : Python 3.10, Windows, SQLite en mémoire, données factices. Détai
 | Fichier | Rôle |
 |---|---|
 | `.claude/skills/greenskill-analyser/SKILL.md` | La méthode suivie par l'IA |
-| `.claude/skills/greenskill-analyser/fiches.md` | Les 10 fiches |
+| `.claude/skills/greenskill-analyser/fiches.md` | Les 11 fiches |
 | `.claude/skills/greenskill-analyser/sentinelle.py` | Détecteur sans IA |
 | `.claude/skills/greenskill-analyser/bench_avant_apres.py` | Mesure avant/après (SQL, concaténation) |
 | `.claude/skills/greenskill-analyser/bench_reseau_modele.py` | Mesure avant/après (réseau, modèle) |

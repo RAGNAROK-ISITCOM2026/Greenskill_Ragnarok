@@ -65,6 +65,16 @@
 - **Corriger** : créer le graphique une fois, puis modifier `chart.data` et appeler `chart.update()`.
 - **Quand NE PAS corriger** : le graphique est créé une seule fois au chargement.
 
+## REACT-EFFET — `useEffect` qui se relance ou ne s'arrête jamais (React)
+- **Repérer** :
+  - `useEffect(() => { … fetch(…) … })` **sans** tableau de dépendances (pas de `, [...]` à la fin) : l'effet se relance après **chaque** rendu ;
+  - `setInterval(…)` lancé dans un `useEffect` **sans** `return () => clearInterval(…)` : la minuterie continue après la disparition du composant, et une nouvelle s'ajoute à chaque montage.
+  - `sentinelle.py` signale ces deux cas quand le `fetch` / `axios` / `setInterval` est écrit **dans** l'effet. Il ne voit pas un `fetch` caché dans une fonction appelée par l'effet : à vérifier à la main.
+- **Pourquoi c'est coûteux** : une requête réseau à chaque rendu (et si la réponse met à jour l'état, elle provoque un nouveau rendu, donc une nouvelle requête : boucle sans fin) ; des minuteries qui s'accumulent en mémoire et en CPU.
+- **Corriger** : ajouter le tableau de dépendances (`[]` pour une seule fois au montage, `[id]` si l'effet dépend de `id`) ; renvoyer une fonction de nettoyage `return () => clearInterval(minuterie);`.
+- **Quand NE PAS corriger** : l'effet sans dépendances ne fait qu'un travail local très léger (ex. changer le titre de la page) ; la minuterie est déjà arrêtée ailleurs (ex. `clearInterval` dans un autre gestionnaire).
+- **Mesure** : `mesure_navigateur.js` : comparer le nombre de requêtes `fetch` et de minuteries actives pour le même scénario avant/après. Non mesuré sur un vrai projet pour l'instant.
+
 ## RAFRAICHISSEMENT-TROP-FREQUENT — `setInterval` < 5 s
 - **Pourquoi** : des requêtes en continu, même quand rien ne change ou que l'onglet est caché.
 - **Corriger** : intervalle plus long, et pause quand `document.hidden` est vrai.
