@@ -26,7 +26,7 @@
 - **Quand NE PAS corriger** : les collections chargées sont réutilisées ensuite dans la même requête HTTP, ou elles restent toujours minuscules (2-3 éléments).
 - **Mesure** : compter les **lignes lues** (intercepteur EF Core `DbCommandInterceptor`, ou `cursor.rowcount` / nombre d'objets créés), pas seulement le temps ni le nombre de requêtes (souvent 1 avant comme après).
 - **Détecteur** : `sentinelle.py` (C#) signale un `.Include(x => x.Liste)` suivi, dans les 25 lignes, de `.Liste.Any/Count/Contains/Add(`, et prévient d'un produit cartésien possible si plusieurs `Include` se suivent.
-- **Exemple réel** : `aspnetcore-realworld-example-app`, `Profiles/ProfileReader.cs` (2 `Include` pour un test d'existence) et `Comments/Create.cs` (tous les commentaires chargés pour en ajouter un). Non mesuré.
+- **Exemple réel** : `aspnetcore-realworld-example-app`, `Profiles/ProfileReader.cs` (2 `Include` pour un test d'existence) et `Comments/Create.cs` (tous les commentaires chargés pour en ajouter un). Projet réel non mesuré (.NET 10) ; **reproduction .NET 8** de `ProfileReader.cs` (`mesures/bench_profile_cs/`, 200 abonnements × 500 abonnés) : 1 requête et **100 001** lectures de ligne → 2 requêtes `AnyAsync` et **4** lectures ; 158–186 ms → 0,12–0,16 ms ; résultat identique.
 
 ## RESEAU-BOUCLE — appel réseau dans une boucle
 - **Repérer** : `fetch(`, `requests.get(`, `urlopen(` (JS, Python), `client.GetAsync(`, `GetStringAsync(` (C#) dans une boucle.
@@ -73,7 +73,7 @@
 - **Pourquoi c'est coûteux** : une requête réseau à chaque rendu (et si la réponse met à jour l'état, elle provoque un nouveau rendu, donc une nouvelle requête : boucle sans fin) ; des minuteries qui s'accumulent en mémoire et en CPU.
 - **Corriger** : ajouter le tableau de dépendances (`[]` pour une seule fois au montage, `[id]` si l'effet dépend de `id`) ; renvoyer une fonction de nettoyage `return () => clearInterval(minuterie);`.
 - **Quand NE PAS corriger** : l'effet sans dépendances ne fait qu'un travail local très léger (ex. changer le titre de la page) ; la minuterie est déjà arrêtée ailleurs (ex. `clearInterval` dans un autre gestionnaire).
-- **Mesure** : `mesure_navigateur.js` : comparer le nombre de requêtes `fetch` et de minuteries actives pour le même scénario avant/après. Non mesuré sur un vrai projet pour l'instant.
+- **Mesure** : `mesure_navigateur.js` : comparer le nombre de requêtes `fetch`, de minuteries actives et de rendus pour le même scénario avant/après. Démo `mesures/demo_react/` (React 19, 10 s, galerie affichée/cachée/réaffichée) : `fetch` **11 → 3**, minuteries actives **3 → 1**, rendus **19 → 11**, affichage identique. Pour compter les rendus, utiliser le build « profiling » de React ou le mode développement (en production, `onRender` n'est pas appelé). Pas encore mesuré sur un vrai projet.
 
 ## RAFRAICHISSEMENT-TROP-FREQUENT — `setInterval` < 5 s
 - **Pourquoi** : des requêtes en continu, même quand rien ne change ou que l'onglet est caché.

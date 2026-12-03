@@ -311,3 +311,47 @@ Pourquoi : le sujet national est en TypeScript + React, et aucune des 10 fiches 
 | `cout_tokens.py --cherche "Réduis la consommation de la route explore"` | 70 206 tokens hors cache, 1 704 880 relus, 17 appels, **1,04 $** (session fermée ; 66 641 au premier comptage, session ouverte) |
 
 Limites : un `fetch` caché dans une fonction appelée par l'effet n'est pas vu ; la règle n'a pas été testée sur un vrai projet React. `livraison/rapport-exemple.json` n'a pas été régénéré (il ne contient pas REACT-EFFET) : l'interface doit d'abord connaître ce 11e identifiant.
+
+---
+
+# Interface intégrée, démo React et reproduction C# (4 décembre, ~00 h 45)
+
+## Interface web (`interface/`)
+L'interface Angular du coéquipier est maintenant dans le dépôt (sources seulement). Corrections :
+- **Prompt copié** aligné sur le skill : décision « corriger / ne pas corriger », accord avant modification, mesure ou « non mesuré » (avant : « propose une correction », « explique les bénéfices », sans mesure).
+- **Validation** de chaque constat (fichier, ligne entière positive, fiche, confiance, message) ; une fiche inconnue est acceptée sans allumer de salle.
+- **11e salle** « Le Salon des Échos » (REACT-EFFET).
+- **Copie de secours** quand le navigateur refuse l'accès au presse-papiers (constaté dans le navigateur intégré : `NotAllowedError`).
+
+| Test (navigateur, build de production) | Résultat |
+|---|---|
+| Rapport des pièges (21 constats) | 21 constats, 9 salles sur 11 allumées (dont la 11e), 0 erreur console |
+| « Copier le prompt » | « ✓ Prompt copié ! », 4 094 caractères, méthode du skill présente |
+| `livraison/rapport-invalide.json` | refusé : « constat n° 1 : « ligne » doit être un nombre entier positif », rapport précédent gardé |
+| `livraison/rapport-test-securite.json` | `<script>` et `<img onerror>` affichés comme du texte, 0 élément injecté, 0 alerte |
+| `npx ng test` | 6/6 |
+| `sentinelle.py interface` | 0 constat |
+
+## Démo React — REACT-EFFET (`mesures/demo_react/`)
+React 19.2.1, compilé avec esbuild (build « profiling » pour que `<Profiler onRender>` fonctionne). Scénario de 10 s : galerie affichée (0–2 s), cachée, réaffichée (4–6 s), cachée, réaffichée (8 s →). Correction : 2 lignes (`, []` et `return () => clearInterval(...)`), écrite à la main pour valider la fiche et l'outil.
+
+| Grandeur (`greenskill.rapport()`, 2 passages identiques) | Avant | Après |
+|---|---|---|
+| Requêtes `fetch` | 11 | **3** |
+| Minuteries encore actives | 3 | **1** (celle de la galerie affichée) |
+| Rendus React (`Galerie`) | 19 | **11** |
+| Octets reçus | 198 | 54 |
+| Affichage final | « Visites : 1234 · galerie ouverte depuis 3 s » | identique |
+
+`sentinelle.py` : `avant.tsx` → 2 alertes REACT-EFFET (lignes 9 et 13) ; `apres.tsx` et `scenario.tsx` → 0.
+**Découverte** : avec le build de production de React, `rendus_react` reste vide (0) : React n'appelle pas `onRender` en production. Corrigé dans la documentation de `mesure_navigateur.js` et de `SKILL.md`.
+
+## Reproduction C# de `ProfileReader.cs` (`mesures/bench_profile_cs/`)
+.NET 8 + EF Core 8 + SQLite en mémoire (le projet réel exige .NET 10, absent). Même modèle `Person` / `FollowedPeople`, même mapping que `ConduitContext.cs`, même requête que `ProfileReader.cs` lignes 36-49. Utilisateur connecté : suit 200 personnes, suivi par 500. Médiane de 30 exécutions, 3 lancements.
+
+| | Requêtes SQL | Lectures de ligne (`ReadCount`) | Temps médian |
+|---|---|---|---|
+| Avant (`Include(Following).Include(Followers)` puis `.Any`) | 1 | **100 001** (produit cartésien 200 × 500, + lecture finale) | 158–186 ms |
+| Après (`AnyAsync` sur `Persons` puis sur `FollowedPeople`) | 2 | **4** | 0,12–0,16 ms |
+
+Résultat identique vérifié sur 6 cas (suivi, non suivi, relation inverse). Limites : base SQLite en mémoire (SQL Server dans le projet), données factices, pas le vrai projet.

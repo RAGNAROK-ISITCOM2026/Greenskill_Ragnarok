@@ -12,6 +12,9 @@
  * Rendus React (optionnel) : entourer le composant mesuré d'un Profiler :
  *   import { Profiler } from "react";
  *   <Profiler id="Galerie" onRender={() => window.greenskill?.rendu("Galerie")}> <Galerie /> </Profiler>
+ *   ATTENTION : en build de PRODUCTION, React n'appelle pas onRender (0 rendu compté). Mesurer en mode
+ *   développement, ou avec le build « profiling » (esbuild : --alias:react-dom/client=react-dom/profiling).
+ *   Testé le 4 décembre (React 19.2.1, mesures/demo_react/) : 0 rendu en production, 19 → 11 en profiling.
  *
  * Limites : un graphique importé comme module (import { Chart } from "chart.js") n'est pas compté,
  * seulement window.Chart. Les octets ne sont comptés que si le serveur envoie Content-Length.

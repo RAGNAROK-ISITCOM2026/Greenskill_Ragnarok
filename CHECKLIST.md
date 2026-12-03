@@ -12,7 +12,7 @@
 | « mémoire, cycles CPU, entrées/sorties » | 11 fiches : SQL, ORM, réseau (E/S) ; concaténation, modèle, effet React (CPU) ; graphique, chargement excessif (mémoire) | ✅ |
 | Exemple : concaténation au lieu de `StringBuilder` en C# | Fiche CONCAT-BOUCLE + détecteur C# + mesure (50 000 éléments : 12–17 s → 0,6–17 ms) | ✅ |
 | Exemple : appels en boucle à un service web | RESEAU-BOUCLE + CONNEXION-NON-REUTILISEE, mesurés (50 connexions → 1) | ✅ |
-| Skill IA sur du C# | `ProfileReader.cs` (open source) diagnostiqué à l'aveugle, correction proposée | ⚠️ non appliquée, non mesurée (.NET 10 absent) |
+| Skill IA sur du C# | `ProfileReader.cs` (open source) diagnostiqué à l'aveugle, correction proposée | ⚠️ non appliquée au projet (.NET 10 absent) ; ✅ mesurée sur reproduction .NET 8 : 100 001 → 4 lectures de ligne |
 | « structures du code développé pour le **sujet national** » | Sujet en TypeScript + React (pour l'instant) : le détecteur lit `.ts/.tsx/.jsx` | ⏳ code de l'équipe pas encore disponible ; fiche REACT-EFFET ajoutée ; mesure navigateur prête (`mesure_navigateur.js`), comptage des rendus React non testé |
 
 ## 2. Mode de restitution : open source + coût en tokens vs gain
@@ -20,7 +20,7 @@
 |---|---|
 | Projets open source analysés (microblog, aspnetcore-realworld, flask-realworld, tous MIT) | ✅ `BILAN.md` |
 | Coût en tokens de chaque analyse (`mesures/cout_tokens.py`) | ✅ (microblog : 70 206 tokens, 17 appels, 1,04 $ au tarif de l'API) |
-| Gain mesuré et relançable | ✅ microblog et musée ; ⚠️ C# non mesuré |
+| Gain mesuré et relançable | ✅ microblog et musée ; ✅ C# sur reproduction .NET 8 ; ✅ démo React (REACT-EFFET : fetch 11 → 3, rendus 19 → 11) |
 | Seuil de rentabilité (énergie) | ✅ avec hypothèses sourcées (Epoch AI, Google, 20 W par cœur) |
 
 ## 3. Rendu
@@ -31,11 +31,12 @@
 | `constat.md` avec mesures réelles | ✅ (à compléter avec le sujet national) |
 | `BILAN.md` (restitution officielle) | ✅ |
 | `DEMO.md` (script de 2 minutes) | ✅ |
+| Interface web `interface/` (Angular, Musée des 11 salles) dans le dépôt | ✅ 6 tests, vérifiée dans un navigateur (copie du prompt, rapport invalide refusé) |
 | Zip `livraison/greenskill-secours.zip` (175 fichiers), testé : s'ouvre, sentinelle et les 2 preuves tournent depuis l'archive | ✅ à refaire après le sujet national |
 | Dépôt : seule Hadil (cheffe d'équipe) dépose | ⏳ donner le zip final à Hadil |
 
 ## 4. Reste à faire, par priorité
 1. **Sujet national** : demander à Hadil le dossier ; sentinelle (0 token) → « Réduis la consommation de … » sur les zones signalées → correction sur une copie avec preuve → `cout_tokens.py` → `constat.md` et `BILAN.md`.
-2. **Mesure React** : `mesure_navigateur.js` existe ; tester le comptage des rendus React sur le sujet national.
-3. Refaire le zip final, le vérifier, le donner à Hadil.
-4. Optionnel : .NET 10 pour mesurer `ProfileReader.cs` ; tester sentinelle sur un vrai projet React open source.
+2. **Mesure React** : ✅ testée sur `mesures/demo_react/` (rendus comptés avec le build « profiling » de React ; en production, 0). À refaire sur le sujet national.
+3. Refaire le zip final, le vérifier, le donner à Hadil. Mettre le rapport du sujet national dans `interface/public/rapport.json` et reconstruire l'interface.
+4. Optionnel : .NET 10 pour mesurer `ProfileReader.cs` dans le vrai projet ; tester sentinelle sur un vrai projet React open source.

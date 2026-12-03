@@ -1,7 +1,7 @@
 import zipfile, pathlib
-files = ['README.md', 'LICENSE', 'constat.md', 'BILAN.md', 'DEMO.md']
-EXCLUS = {'__pycache__', 'bin', 'obj', '.git', 'logs'}
-for d in ['.claude/skills/greenskill-analyser', 'pieges', 'test_aveugle', 'mesures', 'atelier',
+files = ['README.md', 'LICENSE', 'constat.md', 'BILAN.md', 'DEMO.md', 'CHECKLIST.md']
+EXCLUS = {'__pycache__', 'bin', 'obj', '.git', 'logs', 'node_modules', 'dist', '.angular'}
+for d in ['.claude/skills/greenskill-analyser', 'pieges', 'test_aveugle', 'mesures', 'atelier', 'interface',
           'open_source/microblog', 'open_source/microblog-corrige']:
     files += [p.as_posix() for p in pathlib.Path(d).rglob('*')
               if p.is_file() and not EXCLUS & set(p.parts) and p.suffix != '.db']

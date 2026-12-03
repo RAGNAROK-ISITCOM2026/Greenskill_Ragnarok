@@ -42,9 +42,9 @@ Ce qui s'affiche (entre autres) :
 ```
 ProfileReader.cs:38  [CHARGEMENT-EXCESSIF] (probable)  collection Followers chargée en entier pour un simple .Any() ...
 ```
-> « Même chose en C#, 0 token : on charge tous les abonnés juste pour répondre oui ou non. »
+> « Même chose en C#, 0 token : on charge tous les abonnés juste pour répondre oui ou non. Sur une reproduction .NET 8 du même code : 100 001 lignes lues contre 4 avec la correction. »
 
-(Ce projet n'est pas dans le zip : il se lance depuis `greenskill-lab`. Correction proposée par le skill, pas encore mesurée.)
+(Ce projet n'est pas dans le zip : il se lance depuis `greenskill-lab`. Correction proposée par le skill, mesurée sur une reproduction .NET 8 : `mesures/bench_profile_cs/`, pas dans le vrai projet.)
 
 ### 0:40 – 1:05 · Déclenchement par une phrase
 Dans Claude Code, taper exactement :
@@ -78,6 +78,12 @@ Puis BILAN.md, section 5 :
 ### 1:55 – 2:00 · Conclusion
 > « Chaque problème découvert par l'IA devient une règle gratuite du détecteur. Le coût en tokens baisse à chaque utilisation. »
 
+## Option : l'interface web (30 s, si le jury le demande)
+Préparer avant : `cd interface`, `npx ng build`, puis `python -m http.server 4200 --directory dist/greenskill/browser` et ouvrir `http://localhost:4200/`.
+> « L'interface n'appelle aucune IA : elle affiche le rapport de sentinelle.py, une salle du musée par fiche, et prépare le prompt à coller dans Claude Code. Le prompt rappelle la méthode du skill : décider, demander l'accord, mesurer. »
+
+Cliquer « Copier le prompt » (« ✓ Prompt copié ! »). Pour la démo, mettre dans `interface/public/rapport.json` le rapport du projet présenté.
+
 ## Plan B (si une commande échoue en direct)
 
 | Étape | Résultat à lire |
@@ -89,7 +95,7 @@ Puis BILAN.md, section 5 :
 | Rentabilité | 86 000 – 720 000 affichages (hypothèses : 0,3 – 2,5 Wh par appel, 20 W par cœur CPU) |
 
 ## Ce qu'il ne faut pas dire
-- Que le C# est corrigé ou mesuré : il est seulement **diagnostiqué**.
+- Que le C# est corrigé ou mesuré **dans le projet** : il est diagnostiqué, et mesuré seulement sur une **reproduction** .NET 8.
 - « 0 faux positif » sans préciser : c'est sur **nos** pièges ; sur microblog il y a 1 faux positif connu (`field.widget`).
 - Que les Wh sont mesurés : ce sont des **hypothèses sourcées** (BILAN.md, section 5).
 - Que le skill a été testé sur le sujet national (pas encore sorti au moment de cette démo).

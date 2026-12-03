@@ -1,8 +1,8 @@
 {
   "outil": "sentinelle.py (GreenSkill, sans IA, 0 token)",
   "dossier": "pieges",
-  "date": "2026-12-03T21:24:07",
-  "duree_s": 0.0,
+  "date": "2026-12-04T00:28:43",
+  "duree_s": 0.01,
   "fichiers_lus": 4,
   "fichiers_illisibles": [],
   "constats": [
@@ -92,10 +92,24 @@
     },
     {
       "fichier": "galerie.tsx",
-      "ligne": 43,
+      "ligne": 45,
       "fiche": "RAFRAICHISSEMENT-TROP-FREQUENT",
       "confiance": "certain",
       "message": "setInterval toutes les 1000 ms"
+    },
+    {
+      "fichier": "galerie.tsx",
+      "ligne": 49,
+      "fiche": "REACT-EFFET",
+      "confiance": "certain",
+      "message": "useEffect sans tableau de dépendances : requête réseau relancée à chaque rendu"
+    },
+    {
+      "fichier": "galerie.tsx",
+      "ligne": 53,
+      "fiche": "REACT-EFFET",
+      "confiance": "certain",
+      "message": "setInterval dans un useEffect sans clearInterval : minuterie jamais arrêtée"
     },
     {
       "fichier": "musee_api.py",

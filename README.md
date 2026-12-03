@@ -60,9 +60,17 @@ python .claude/skills/greenskill-analyser/bench_avant_apres.py
 python .claude/skills/greenskill-analyser/bench_reseau_modele.py
 ```
 
-## Interface web : lire le rapport du détecteur
+## Interface web : le Musée des 11 salles (`interface/`)
 
-L'interface n'analyse pas le code elle-même : elle affiche le rapport de `sentinelle.py` (un seul détecteur, celui qui est testé à 18/18).
+Interface Angular 22, **sans serveur, sans API, sans appel à l'IA**. Elle n'analyse pas le code elle-même : elle affiche le rapport de `sentinelle.py` (un seul détecteur, celui qui est testé à 18/18), allume une salle par fiche détectée, et prépare un prompt à coller dans Claude Code (« Réduis la consommation de … » + constats + méthode du skill : décider, demander l'accord, mesurer). Détails, lancement et tests : [`interface/README.md`](interface/README.md).
+```
+cd interface
+npm ci
+npx ng serve
+```
+Vérifié dans un navigateur le 4 décembre : 21 constats, 9 salles sur 11 allumées avec le rapport des pièges, copie du prompt, rapport invalide refusé ; 6 tests automatiques passent. `sentinelle.py` ne trouve **aucun** gaspillage dans le code de l'interface.
+
+Produire un rapport :
 ```
 python .claude/skills/greenskill-analyser/sentinelle.py <dossier-du-projet> --json rapport.json
 ```
@@ -79,15 +87,15 @@ Format :
   ]
 }
 ```
-`fichier` est relatif au dossier analysé ; `fiche` est l'un des 11 identifiants de `fiches.md` (REACT-EFFET ajouté le 4 décembre : l'interface doit le connaître, sinon un rapport qui le contient sera refusé) ; `confiance` vaut `certain` ou `probable`.
+`fichier` est relatif au dossier analysé ; `fiche` est l'un des 11 identifiants de `fiches.md` (une fiche inconnue est acceptée par l'interface : le constat s'affiche, sans allumer de salle) ; `confiance` vaut `certain` ou `probable`.
 
-**Publier le rapport avec le site** (le jury le voit sans rien lancer) : écrire le rapport directement dans le dossier `public/` de l'interface Angular, puis reconstruire le site. À refaire chaque fois que le code analysé change.
+**Publier le rapport avec le site** (le jury le voit sans rien lancer) : écrire le rapport directement dans le dossier `public/` de l'interface Angular, puis reconstruire le site (`npx ng build`). À refaire chaque fois que le code analysé change.
 ```
-python .claude/skills/greenskill-analyser/sentinelle.py <dossier-du-projet> --json <dossier-interface>/public/rapport.json
+python .claude/skills/greenskill-analyser/sentinelle.py <dossier-du-projet> --json interface/public/rapport.json
 ```
 **Fichiers de test pour l'interface** (`livraison/`) :
-- `rapport-exemple.json` : vrai rapport de `pieges/` (19 constats, Python, JS, TypeScript/React, C#) ;
-- `rapport-invalide.json` : mal formé (ligne non numérique, fiche inconnue, champs manquants) → l'interface doit afficher « Rapport invalide » ;
+- `rapport-exemple.json` : vrai rapport de `pieges/` (21 constats, Python, JS, TypeScript/React, C#) ;
+- `rapport-invalide.json` : mal formé (ligne non numérique, fiche inconnue, champs manquants) → l'interface affiche « Rapport invalide : … » avec la raison et garde le rapport précédent (vérifié) ;
 - `rapport-test-securite.json` : bien formé, mais du HTML et un `<script>` dans les textes → ils doivent s'afficher comme du texte, sans rien exécuter.
 Dossiers ignorés : `.git`, `node_modules`, `venv`/`.venv*`, `bin`, `obj`, `__pycache__`, et le code généré `dist`, `build`, `out`, `.next`, `.nuxt`, `.angular`, `coverage` ; fichiers `*.min.js`, `*.d.ts`, `*.map`.
 
@@ -138,10 +146,16 @@ Conditions : Python 3.10, Windows, SQLite en mémoire, données factices. Détai
 | RESEAU-BOUCLE, 50 œuvres (serveur local) | 50 connexions, 669–748 ms | `Session` : **1 connexion**, 92–111 ms · appel groupé : **1 requête**, 4,5–21 ms |
 | CONCAT-BOUCLE **C#**, 50 000 éléments (.NET 8) | `+=` : 12–17 **s** | `StringBuilder` : **0,6–17 ms** |
 | MODELE-PAR-REQUETE, 20 visiteurs (modèle ~8 Mo) | 20 chargements, 116–126 ms | **1 chargement**, 27–33 ms |
+| CHARGEMENT-EXCESSIF **C#**, reproduction .NET 8 de `ProfileReader.cs` (200 abonnements × 500 abonnés) | 1 requête, **100 001** lectures de ligne, 158–186 ms | 2 requêtes `AnyAsync`, **4** lectures, 0,12–0,16 ms (résultat identique, 6 cas) |
+| REACT-EFFET, démo React 19 (10 s, `mesures/demo_react/`) | 11 `fetch`, 3 minuteries actives, 19 rendus | **3 `fetch`**, **1 minuterie**, **11 rendus** (affichage identique) |
 
 **Leçon 1 :** pour le SQL, le temps ne gagne qu'environ 10 % car la base est en mémoire. Le bon indicateur ici, c'est le **nombre de requêtes**.
 
 **Leçon 2 :** pour 5 éléments, `join` est **plus lent** que `+=`. La skill décide donc « ne pas corriger » sur les petites listes.
+
+**React** (`mesures/demo_react/`) : `python -m http.server 8765` à la racine, ouvrir `http://localhost:8765/mesures/demo_react/avant.html` (puis `apres.html`), attendre 10 s, `greenskill.rapport()`. Pour recompiler : `cd mesures/demo_react`, `npm ci`, `npm run build`.
+
+**C#** (`ProfileReader.cs`, reproduction) : `cd mesures/bench_profile_cs` puis `dotnet run -c Release` (.NET 8).
 
 **Navigateur** (`mesure_navigateur.js`, page de démo `mesures/demo_navigateur/`, même scénario de 10 s, même galerie affichée) : requêtes `fetch` **30 → 4**, octets reçus 13 400 → 710, graphiques créés **10 → 1**, modifications du DOM 41 → 22 (dont ~20 dues au chargement de la page, dans les deux cas). Corrections écrites à la main pour tester l'outil, pas par le skill.
 
@@ -163,9 +177,12 @@ Conditions : Python 3.10, Windows, SQLite en mémoire, données factices. Détai
 | `.claude/skills/greenskill-analyser/mesure_fastapi.py` | Middleware : temps et nombre de requêtes SQL pour chaque requête d'une app FastAPI |
 | `mesures/demo_middleware.py` | Démo du middleware sur une route avant/après |
 | `mesures/bench_concat_cs/` | Mesure C# `+=` contre `StringBuilder` (`dotnet run -c Release`) |
+| `mesures/bench_profile_cs/` | Reproduction .NET 8 de `ProfileReader.cs` : lignes lues avant/après (`dotnet run -c Release`) |
+| `mesures/demo_react/` | Démo React avant/après de REACT-EFFET (`avant.html`, `apres.html` ; bundles compilés `*.min.js`), mesurée avec `mesure_navigateur.js` |
 | `pieges/` | Code de test avec réponses (pour `--score`) |
 | `test_aveugle/` | Même code sans les réponses |
 | `atelier/` | Copie de `test_aveugle/` ; `musee_api.py` corrigé par le skill |
+| `interface/` | Interface web Angular (Musée des 11 salles) : affiche le rapport de `sentinelle.py`, copie le prompt |
 | `mesures/bench_musee_api.py` | Preuve avant/après de la correction de `atelier/musee_api.py` |
 | `open_source/microblog/`, `open_source/microblog-corrige/` | Projet open source analysé : original et copie corrigée |
 | `mesures/bench_microblog_n1.py`, `mesures/requirements-microblog.txt` | Preuve avant/après sur microblog `/explore`, et ses dépendances |

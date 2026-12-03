@@ -34,7 +34,7 @@ Tous les tests IA ont été faits **à l'aveugle** : session neuve, seule la phr
 | Cas | Trouvé par le skill | Tokens nouveaux¹ | Coût équiv. API² | Gain mesuré | Statut |
 |---|---|---|---|---|---|
 | **microblog** — route `/explore` | N+1 caché : le gabarit `_post.html` lit `post.author` pour chaque post | **70 206** (diagnostic + correction + preuve, 17 appels)³ | 1,04 $ | **32 → 7 requêtes SQL** par page, **22,3 → 11,7 ms** (25 auteurs) ; 12 → 7 requêtes, 14,7 → 11,7 ms (5 auteurs) ; HTML identique | ✅ corrigé (copie) et mesuré |
-| **aspnetcore-realworld** — `ProfileReader.cs` | 2 collections entières chargées pour un oui/non → produit cartésien (abonnements × abonnés lignes) | **51 407** (diagnostic, 7 appels) | 0,60 $ | non mesuré (.NET 10 non installé) | ⏳ diagnostiqué, correction proposée |
+| **aspnetcore-realworld** — `ProfileReader.cs` | 2 collections entières chargées pour un oui/non → produit cartésien (abonnements × abonnés lignes) | **51 407** (diagnostic, 7 appels) | 0,60 $ | **Reproduction .NET 8** (même modèle, même mapping, même requête ; 200 abonnements, 500 abonnés) : **100 001 → 4** lectures de ligne, **158–186 → 0,12–0,16 ms** ; résultat identique (6 cas). Projet réel non mesuré (.NET 10 absent) | ✅ diagnostiqué ; ⚠️ mesuré sur reproduction |
 | **Musée (nos fichiers de test)** — `atelier/musee_api.py` | 4 problèmes, 1 leurre écarté, 1 « corriger si > 50 » | **66 284** (diagnostic + 4 corrections + preuve, 14 appels) | 0,98 $ | **501 → 1** requête SQL ; **30 → 1** chargement de modèle (2,28 s → 58 ms) ; 30 → 1 connexion | ✅ corrigé et mesuré |
 | **Musée** — fonction `legende` | Concaténation en boucle, mais liste petite | **40 057** (6 appels) | 0,47 $ | `join` **plus lent** sur 5 éléments → décision **ne pas corriger** | ✅ correction inutile évitée |
 
@@ -62,6 +62,8 @@ python mesures/bench_musee_api.py
 « 0 faux positif » vaut **sur nos fichiers pièges**, que nous avons écrits nous-mêmes. Sur microblog, le détecteur a **1 faux positif connu** (`field.widget`).
 
 **TypeScript et React (3 décembre, soir).** Le sujet national est développé (pour l'instant) en TypeScript + React. `sentinelle.py` lit désormais les `.ts`, `.tsx` et `.jsx` avec les règles JavaScript, et repère aussi `ids.map(id => fetch(...))` écrit sur une ligne. Nouveau fichier de test `pieges/galerie.tsx` : **16/16** pièges au total, 0 faux positif, mêmes alertes qu'avant sur les autres projets. Pas encore testé sur un vrai projet React.
+
+**Démo React mesurée (4 décembre).** `mesures/demo_react/` : un vrai composant React 19, scénario de 10 s (galerie affichée, cachée, réaffichée), mesuré avec `mesure_navigateur.js`, 2 passages identiques : requêtes `fetch` **11 → 3**, minuteries encore actives **3 → 1**, rendus React **19 → 11**, octets 198 → 54, affichage identique. Correction de 2 lignes (fiche REACT-EFFET), écrite à la main pour valider la fiche et l'outil, pas par le skill. Découverte : en build de **production**, React n'appelle pas `<Profiler onRender>` (0 rendu compté) ; il faut le build « profiling » ou le mode développement. C'est maintenant écrit dans l'outil.
 
 **Fiche REACT-EFFET (4 décembre).** Nouvelle fiche et nouvelle règle : `useEffect` sans tableau de dépendances qui appelle le réseau (relancé à chaque rendu), et `setInterval` dans un `useEffect` sans `clearInterval`. Pièges : **18/18**, 0 faux positif ; un leurre (`useEffect` avec `[]`) n'est pas signalé ; alertes inchangées sur microblog, aspnetcore-realworld, flask-realworld et `atelier/`. Pas encore testée sur un vrai projet React.
 
@@ -99,7 +101,7 @@ Lecture :
 
 ## 6. Ce qui n'est pas fait ou pas mesuré (honnêteté)
 
-- Correction C# (`ProfileReader.cs`) : proposée, **non appliquée, non mesurée** (le projet exige le SDK .NET 10).
+- Correction C# (`ProfileReader.cs`) : proposée par le skill, **non appliquée au projet** (il exige le SDK .NET 10). Elle est **mesurée sur une reproduction .NET 8** (`mesures/bench_profile_cs/`, même modèle et même mapping EF Core) : le gain réel dépend de la base (SQL Server dans le projet, SQLite en mémoire ici) et du nombre d'abonnés. Le script de reproduction a été écrit pendant la revue ; ses tokens ne sont pas comptés à part.
 - Énergie de l'IA et du serveur : **hypothèses** publiques, pas des mesures. Le CO₂ n'est pas estimé (dépend du pays et du data center).
 - Sujet national (TypeScript + React pour l'instant) : le détecteur le lit, mais le skill y sera appliqué quand le code de l'équipe sera stable. L'outil de mesure navigateur existe (`mesure_navigateur.js` : requêtes `fetch`/XHR, minuteries, DOM, graphiques, rendus React) et a été testé sur une page de démo (`mesures/demo_navigateur/`), mais **le comptage des rendus React n'a pas encore été testé**.
 - Nos fichiers de test (`pieges/`, `test_aveugle/`, `atelier/musee_api.py`) ont été écrits par nous : les résultats sur ces fichiers montrent que l'outil marche, pas qu'il est meilleur qu'un autre. Le résultat qui compte le plus est celui sur microblog, un projet que nous n'avons pas écrit.
