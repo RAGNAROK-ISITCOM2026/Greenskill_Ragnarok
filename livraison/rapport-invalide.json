@@ -1,0 +1,20 @@
+{
+  "outil": "sentinelle.py (GreenSkill, sans IA, 0 token)",
+  "dossier": "test",
+  "date": "2026-12-03T21:30:00",
+  "duree_s": 0.1,
+  "fichiers_lus": 1,
+  "fichiers_illisibles": [],
+  "constats": [
+    {
+      "fichier": "src/App.tsx",
+      "ligne": "douze",
+      "fiche": "FICHE-INCONNUE",
+      "confiance": "peut-etre"
+    },
+    {
+      "ligne": 4,
+      "fiche": "SQL-BOUCLE"
+    }
+  ]
+}

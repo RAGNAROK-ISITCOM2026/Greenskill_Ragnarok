@@ -1,0 +1,41 @@
+# Checklist GreenSkill — livrables ↔ texte officiel du défi
+
+État au 3 décembre, soir. Basée sur le texte officiel (objectif, éléments attendus, mode de restitution).
+
+## 1. Ce que demande le défi
+| Phrase du défi | Notre preuve | État |
+|---|---|---|
+| « un ou plusieurs skills d'IA » | `.claude/skills/greenskill-analyser/` (1 skill, 10 fiches) | ✅ |
+| Activé par « réduis la consommation de [portion de code] » ou par une commande | Déclenchement automatique testé à l'aveugle (5/5, puis microblog et C#) ; commande `/greenskill-analyser` | ✅ |
+| « **détecter** » | `sentinelle.py` : **16/16** pièges (Python, JS, TypeScript/React, C#), 0 faux positif ; IA à l'aveugle 5/5 | ✅ |
+| « et **corriger** » | Corrections **appliquées** et mesurées : `atelier/musee_api.py` (501 → 1 requête SQL, 30 → 1 chargement de modèle) ; microblog `/explore` sur une copie (32 → 7 requêtes SQL, HTML identique) | ✅ |
+| « mémoire, cycles CPU, entrées/sorties » | 10 fiches : SQL, ORM, réseau (E/S) ; concaténation, modèle (CPU) ; graphique, chargement excessif (mémoire) | ✅ |
+| Exemple : concaténation au lieu de `StringBuilder` en C# | Fiche CONCAT-BOUCLE + détecteur C# + mesure (50 000 éléments : 12–17 s → 0,6–17 ms) | ✅ |
+| Exemple : appels en boucle à un service web | RESEAU-BOUCLE + CONNEXION-NON-REUTILISEE, mesurés (50 connexions → 1) | ✅ |
+| Skill IA sur du C# | `ProfileReader.cs` (open source) diagnostiqué à l'aveugle, correction proposée | ⚠️ non appliquée, non mesurée (.NET 10 absent) |
+| « structures du code développé pour le **sujet national** » | Sujet en TypeScript + React (pour l'instant) : le détecteur lit `.ts/.tsx/.jsx` | ⏳ code de l'équipe pas encore disponible ; pas d'outil de mesure React |
+
+## 2. Mode de restitution : open source + coût en tokens vs gain
+| Élément | État |
+|---|---|
+| Projets open source analysés (microblog, aspnetcore-realworld, flask-realworld, tous MIT) | ✅ `BILAN.md` |
+| Coût en tokens de chaque analyse (`mesures/cout_tokens.py`) | ✅ (microblog : 66 641 tokens, 17 appels) |
+| Gain mesuré et relançable | ✅ microblog et musée ; ⚠️ C# non mesuré |
+| Seuil de rentabilité (énergie) | ✅ avec hypothèses sourcées (Epoch AI, Google, 20 W par cœur) |
+
+## 3. Rendu
+| Élément | État |
+|---|---|
+| `README.md` en français | ✅ |
+| `LICENSE` MIT (Équipe RAGNAROK) ; LICENSE de microblog gardée dans les 2 copies | ✅ |
+| `constat.md` avec mesures réelles | ✅ (à compléter avec le sujet national) |
+| `BILAN.md` (restitution officielle) | ✅ |
+| `DEMO.md` (script de 2 minutes) | ✅ |
+| Zip `livraison/greenskill-secours.zip` (175 fichiers), testé : s'ouvre, sentinelle et les 2 preuves tournent depuis l'archive | ✅ à refaire après le sujet national |
+| Dépôt : seule Hadil (cheffe d'équipe) dépose | ⏳ donner le zip final à Hadil |
+
+## 4. Reste à faire, par priorité
+1. **Sujet national** : demander à Hadil le dossier ; sentinelle (0 token) → « Réduis la consommation de … » sur les zones signalées → correction sur une copie avec preuve → `cout_tokens.py` → `constat.md` et `BILAN.md`.
+2. **Mesure React** : un moyen de compter les appels `fetch` / rendus avant et après une correction.
+3. Refaire le zip final, le vérifier, le donner à Hadil.
+4. Optionnel : .NET 10 pour mesurer `ProfileReader.cs` ; tester sentinelle sur un vrai projet React open source.

@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <title>Démo mesure navigateur — AVANT</title>
+  <!-- Outil de mesure chargé EN PREMIER -->
+  <script src="../../.claude/skills/greenskill-analyser/mesure_navigateur.js"></script>
+  <!-- Faux Chart.js (aucune dépendance externe) : seul le nombre de créations compte -->
+  <script>window.Chart = class { constructor(ctx, cfg) { this.cfg = cfg; } update() {} };</script>
+</head>
+<body>
+  <h1>Galerie — avant correction</h1>
+  <ul id="galerie"></ul>
+  <canvas id="memoire"></canvas>
+  <script>
+    // Gaspillages volontaires (mêmes fiches que pieges/galerie.js) — démo de l'outil de mesure.
+    const ids = Array.from({ length: 20 }, (_, i) => i + 1);
+
+    async function chargerGalerie() {
+      const galerie = document.getElementById("galerie");
+      for (const id of ids) {
+        const rep = await fetch(`oeuvres.json?id=${id}`);          // RESEAU-BOUCLE
+        const toutes = await rep.json();
+        galerie.innerHTML += `<li>${toutes[id - 1].titre}</li>`;  // DOM-BOUCLE
+      }
+    }
+
+    function afficherMemoire(donnees) {
+      new Chart(document.getElementById("memoire"), { data: donnees });  // GRAPHIQUE-RECREE
+    }
+
+    chargerGalerie();
+    setInterval(async () => {                                      // RAFRAICHISSEMENT-TROP-FREQUENT
+      afficherMemoire(await (await fetch("memoire.json")).json());
+    }, 1000);
+  </script>
+</body>
+</html>

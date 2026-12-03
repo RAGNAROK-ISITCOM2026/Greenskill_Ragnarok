@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <title>Démo mesure navigateur — APRÈS</title>
+  <!-- Outil de mesure chargé EN PREMIER -->
+  <script src="../../.claude/skills/greenskill-analyser/mesure_navigateur.js"></script>
+  <!-- Faux Chart.js (aucune dépendance externe) : seul le nombre de créations compte -->
+  <script>window.Chart = class { constructor(ctx, cfg) { this.cfg = cfg; } update() {} };</script>
+</head>
+<body>
+  <h1>Galerie — après correction</h1>
+  <ul id="galerie"></ul>
+  <canvas id="memoire"></canvas>
+  <script>
+    // Mêmes données, mêmes éléments affichés ; corrections des fiches correspondantes.
+    const ids = Array.from({ length: 20 }, (_, i) => i + 1);
+
+    async function chargerGalerie() {
+      const toutes = await (await fetch("oeuvres.json")).json();   // 1 appel groupé
+      document.getElementById("galerie").innerHTML =               // 1 seule écriture
+        ids.map((id) => `<li>${toutes[id - 1].titre}</li>`).join("");
+    }
+
+    let graphique;
+    function afficherMemoire(donnees) {                            // créé une fois, puis mis à jour
+      if (!graphique) graphique = new Chart(document.getElementById("memoire"), { data: donnees });
+      else { graphique.cfg.data = donnees; graphique.update(); }
+    }
+
+    async function rafraichir() {                                  // 5 s, et pause si l'onglet est caché
+      if (!document.hidden) afficherMemoire(await (await fetch("memoire.json")).json());
+    }
+
+    chargerGalerie();
+    rafraichir();
+    setInterval(rafraichir, 5000);
+  </script>
+</body>
+</html>

@@ -1,0 +1,143 @@
+{
+  "outil": "sentinelle.py (GreenSkill, sans IA, 0 token)",
+  "dossier": "pieges",
+  "date": "2026-12-03T21:24:07",
+  "duree_s": 0.0,
+  "fichiers_lus": 4,
+  "fichiers_illisibles": [],
+  "constats": [
+    {
+      "fichier": "Galerie.cs",
+      "ligne": 14,
+      "fiche": "CONCAT-BOUCLE",
+      "confiance": "certain",
+      "message": "string texte += dans une boucle (StringBuilder ?)"
+    },
+    {
+      "fichier": "Galerie.cs",
+      "ligne": 24,
+      "fiche": "CONNEXION-NON-REUTILISEE",
+      "confiance": "certain",
+      "message": "new HttpClient() dans une boucle"
+    },
+    {
+      "fichier": "Galerie.cs",
+      "ligne": 25,
+      "fiche": "RESEAU-BOUCLE",
+      "confiance": "certain",
+      "message": "Appel HTTP dans une boucle"
+    },
+    {
+      "fichier": "galerie.js",
+      "ligne": 6,
+      "fiche": "RESEAU-BOUCLE",
+      "confiance": "certain",
+      "message": "fetch() dans une boucle"
+    },
+    {
+      "fichier": "galerie.js",
+      "ligne": 8,
+      "fiche": "DOM-BOUCLE",
+      "confiance": "certain",
+      "message": "innerHTML += dans une boucle"
+    },
+    {
+      "fichier": "galerie.js",
+      "ligne": 14,
+      "fiche": "GRAPHIQUE-RECREE",
+      "confiance": "certain",
+      "message": "Graphique recréé à chaque appel répété"
+    },
+    {
+      "fichier": "galerie.js",
+      "ligne": 20,
+      "fiche": "RAFRAICHISSEMENT-TROP-FREQUENT",
+      "confiance": "certain",
+      "message": "setInterval toutes les 1000 ms"
+    },
+    {
+      "fichier": "galerie.js",
+      "ligne": 24,
+      "fiche": "DOM-BOUCLE",
+      "confiance": "certain",
+      "message": "innerHTML += dans une boucle"
+    },
+    {
+      "fichier": "galerie.tsx",
+      "ligne": 12,
+      "fiche": "RESEAU-BOUCLE",
+      "confiance": "certain",
+      "message": "fetch() dans une boucle"
+    },
+    {
+      "fichier": "galerie.tsx",
+      "ligne": 19,
+      "fiche": "RESEAU-BOUCLE",
+      "confiance": "certain",
+      "message": "fetch() dans un .map/.forEach en flèche (une requête par élément)"
+    },
+    {
+      "fichier": "galerie.tsx",
+      "ligne": 24,
+      "fiche": "GRAPHIQUE-RECREE",
+      "confiance": "certain",
+      "message": "Graphique recréé à chaque appel répété"
+    },
+    {
+      "fichier": "galerie.tsx",
+      "ligne": 29,
+      "fiche": "RESEAU-BOUCLE",
+      "confiance": "certain",
+      "message": "fetch() dans une boucle"
+    },
+    {
+      "fichier": "galerie.tsx",
+      "ligne": 43,
+      "fiche": "RAFRAICHISSEMENT-TROP-FREQUENT",
+      "confiance": "certain",
+      "message": "setInterval toutes les 1000 ms"
+    },
+    {
+      "fichier": "musee_api.py",
+      "ligne": 14,
+      "fiche": "SQL-BOUCLE",
+      "confiance": "probable",
+      "message": "Requête SQL dans une boucle"
+    },
+    {
+      "fichier": "musee_api.py",
+      "ligne": 21,
+      "fiche": "SQL-BOUCLE",
+      "confiance": "certain",
+      "message": "Requête SQL dans une boucle"
+    },
+    {
+      "fichier": "musee_api.py",
+      "ligne": 29,
+      "fiche": "CONCAT-BOUCLE",
+      "confiance": "probable",
+      "message": "Concaténation de chaînes dans une boucle"
+    },
+    {
+      "fichier": "musee_api.py",
+      "ligne": 36,
+      "fiche": "RESEAU-BOUCLE",
+      "confiance": "certain",
+      "message": "Appel réseau dans une boucle"
+    },
+    {
+      "fichier": "musee_api.py",
+      "ligne": 43,
+      "fiche": "MODELE-PAR-REQUETE",
+      "confiance": "certain",
+      "message": "Modèle chargé/entraîné à chaque requête"
+    },
+    {
+      "fichier": "musee_api.py",
+      "ligne": 49,
+      "fiche": "CONNEXION-NON-REUTILISEE",
+      "confiance": "probable",
+      "message": "requests.get() sans Session dans une route"
+    }
+  ]
+}

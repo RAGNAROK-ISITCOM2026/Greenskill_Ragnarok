@@ -1,0 +1,94 @@
+# Démo GreenSkill — 2 minutes
+
+Fil rouge : **un skill qui applique la sobriété à lui-même** (tri sans IA, correction seulement si c'est rentable, chaque gain prouvé et comparé à son coût en tokens).
+
+## À préparer avant (5 min)
+
+Tout se lance depuis la racine `greenskill-lab` (ou depuis le dossier `greenskill/` du zip, sauf l'étape C#, voir plus bas).
+
+1. **Terminal 1** : prêt sur la racine.
+2. **Environnement microblog** (une seule fois, télécharge ~40 paquets depuis PyPI) :
+   ```
+   python -m venv open_source/.venv-microblog
+   open_source/.venv-microblog/Scripts/python -m pip install -r mesures/requirements-microblog.txt
+   ```
+   (Linux/macOS : `bin/python` au lieu de `Scripts/python`.)
+3. **Lancer la preuve une fois à l'avance** (environ 1 minute) : si elle échoue en direct, on lit les chiffres déjà affichés.
+4. **Claude Code** ouvert sur le dossier, avec le skill dans `.claude/skills/greenskill-analyser/`.
+5. **BILAN.md** ouvert à la section 5 (seuil de rentabilité).
+6. Copier les commandes ci-dessous dans un bloc-notes, pour ne rien taper à la main.
+
+## Le déroulé
+
+### 0:00 – 0:10 · Accroche
+> « Notre skill détecte et corrige le code qui gaspille. Mais l'IA consomme aussi de l'énergie. Alors il trie d'abord sans IA, il ne corrige que si c'est rentable, et il prouve chaque gain. »
+
+### 0:10 – 0:30 · Tri à 0 token (Python)
+```
+python .claude/skills/greenskill-analyser/sentinelle.py open_source/microblog
+```
+Ce qui s'affiche :
+```
+_post.html:4  [ORM-PARESSEUX] (probable)  post.author lu à chaque tour de boucle ...
+bootstrap_wtf.html:64  [ORM-PARESSEUX] (probable)  field.widget lu à chaque tour de boucle ...
+```
+> « Moins d'une demi-seconde, 0 token. Il pointe la vraie fuite : `post.author` lu dans une boucle, une requête SQL cachée par post. La 2e ligne est un faux positif connu : c'est l'IA qui tranche ensuite. »
+
+### 0:30 – 0:40 · Le C#, cité par le sujet
+```
+python .claude/skills/greenskill-analyser/sentinelle.py open_source/aspnetcore-realworld-example-app
+```
+Ce qui s'affiche (entre autres) :
+```
+ProfileReader.cs:38  [CHARGEMENT-EXCESSIF] (probable)  collection Followers chargée en entier pour un simple .Any() ...
+```
+> « Même chose en C#, 0 token : on charge tous les abonnés juste pour répondre oui ou non. »
+
+(Ce projet n'est pas dans le zip : il se lance depuis `greenskill-lab`. Correction proposée par le skill, pas encore mesurée.)
+
+### 0:40 – 1:05 · Déclenchement par une phrase
+Dans Claude Code, taper exactement :
+> **Réduis la consommation de la route explore dans open_source/microblog/app/main/routes.py**
+
+Montrer que le skill **greenskill-analyser** se charge tout seul, puis appuyer sur **Échap** (l'analyse complète coûte ~66 000 tokens et plusieurs minutes : on montre le résultat déjà obtenu).
+
+Montrer la correction (2 lignes, `joinedload`) :
+```
+git diff --no-index open_source/microblog/app/main/routes.py open_source/microblog-corrige/app/main/routes.py
+```
+> « Le skill a trouvé que le gabarit HTML relance une requête pour chaque auteur. Correction : charger les auteurs avec les posts, en une fois. »
+
+### 1:05 – 1:30 · La preuve
+```
+open_source/.venv-microblog/Scripts/python mesures/bench_microblog_n1.py
+```
+> « Même page, mêmes données, HTML identique. **32 requêtes SQL → 7**, 22,3 → 11,7 ms avec 25 auteurs. »
+
+(Les millisecondes varient d'une machine à l'autre ; le nombre de requêtes, lui, ne bouge pas.)
+
+### 1:30 – 1:55 · Coût en tokens vs gain
+```
+python mesures/cout_tokens.py --cherche "Réduis la consommation de la route explore"
+```
+Ce qui s'affiche : `Skill(s) : greenskill-analyser`, `appels à l'IA : 17`, `dont hors relecture du cache : 66 641`.
+
+Puis BILAN.md, section 5 :
+> « 66 641 tokens, environ 5 à 42 Wh selon les hypothèses sourcées. Rentable après **86 000 à 720 000 affichages** : 3 mois à 2 ans pour un site à 1 000 visites par jour. Et sur une petite liste, le skill a répondu « ne pas corriger » : jamais rentable. »
+
+### 1:55 – 2:00 · Conclusion
+> « Chaque problème découvert par l'IA devient une règle gratuite du détecteur. Le coût en tokens baisse à chaque utilisation. »
+
+## Plan B (si une commande échoue en direct)
+
+| Étape | Résultat à lire |
+|---|---|
+| Tri Python | `_post.html:4 [ORM-PARESSEUX]` + 1 faux positif connu (`field.widget`) |
+| Tri C# | `ProfileReader.cs:38 [CHARGEMENT-EXCESSIF]` |
+| Preuve | 25 auteurs : 32 → 7 requêtes, 22,3 → 11,7 ms · 5 auteurs : 12 → 7 requêtes, 14,7 → 11,7 ms · HTML identique |
+| Coût | 66 641 tokens (17 appels), skill `greenskill-analyser` |
+| Rentabilité | 86 000 – 720 000 affichages (hypothèses : 0,3 – 2,5 Wh par appel, 20 W par cœur CPU) |
+
+## Ce qu'il ne faut pas dire
+- Que le C# est corrigé ou mesuré : il est seulement **diagnostiqué**.
+- Que les Wh sont mesurés : ce sont des **hypothèses sourcées** (BILAN.md, section 5).
+- Que le skill a été testé sur le sujet national (pas encore sorti au moment de cette démo).

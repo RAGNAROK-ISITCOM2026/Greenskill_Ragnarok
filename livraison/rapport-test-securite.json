@@ -1,0 +1,17 @@
+{
+  "outil": "sentinelle.py (GreenSkill, sans IA, 0 token)",
+  "dossier": "<b>test-securite</b>",
+  "date": "2026-12-03T21:30:00",
+  "duree_s": 0.1,
+  "fichiers_lus": 1,
+  "fichiers_illisibles": [],
+  "constats": [
+    {
+      "fichier": "src/<img src=x onerror=alert('XSS')>.tsx",
+      "ligne": 3,
+      "fiche": "RESEAU-BOUCLE",
+      "confiance": "certain",
+      "message": "<script>alert('XSS')</script> fetch() dans une boucle"
+    }
+  ]
+}
