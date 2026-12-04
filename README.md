@@ -136,7 +136,7 @@ powershell -ExecutionPolicy Bypass -File national.ps1 -Source "C:\cheminerspp-
 3. affiche le résumé par fiche, les 3 fichiers les plus touchés et la phrase à taper dans Claude Code (« Réduis la consommation de sujet_national-corrige/… ») ;
 4. reconstruit l'interface et, avec `-Ouvrir`, l'ouvre dans le navigateur.
 
-Testé le 4 décembre sur une fausse application (avec un `node_modules` et un `dist` à ignorer) : 9 constats, affichés dans l'interface après rechargement.
+Testé le 4 décembre sur une fausse application (9 constats), puis sur le sujet national Chronicle Archive : 2 constats en 0,65 s ; `MuseumExperience.tsx:188` corrigé dans `sujet_national-corrige/` (compte à rebours : **352 → 90 rendus** par chasse de 90 s, reproduction `node mesures/bench_national_chasse.mjs 90`), `App.tsx:46` laissé volontairement (animation de 1,5 s). Détails : `constat.md`.
 
 ## Mesurer sur une vraie app FastAPI
 

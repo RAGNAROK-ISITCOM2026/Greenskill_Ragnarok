@@ -1,0 +1,379 @@
+[
+  {
+    "id": "aws",
+    "year": 2006,
+    "rarity": "epic",
+    "title": "Amazon Web Services and the rise of the cloud",
+    "category": "TECHNOLOGY & AI",
+    "description": "Computing power becomes something you rent, not something you own.",
+    "detail": "AWS launched storage (S3) and compute (EC2) services that anyone could rent by the hour. Start-ups no longer needed their own data centres, and cloud computing became the foundation of the modern internet.",
+    "kind": "documented",
+    "source": "https://en.wikipedia.org/wiki/Amazon_Web_Services"
+  },
+  {
+    "id": "iphone",
+    "year": 2007,
+    "rarity": "legendary",
+    "title": "Introduction of the iPhone",
+    "category": "TECHNOLOGY & AI",
+    "description": "The pocket becomes a portal to the internet.",
+    "detail": "Apple introduced the iPhone as a phone, music player and internet communicator in one multi-touch device, setting the template for the modern smartphone.",
+    "kind": "documented",
+    "source": "https://www.apple.com/newsroom/2007/01/09Apple-Reinvents-the-Phone-with-iPhone/"
+  },
+  {
+    "id": "bitcoin",
+    "year": 2008,
+    "rarity": "epic",
+    "title": "Bitcoin: decentralized digital currency",
+    "category": "TECHNOLOGY & AI",
+    "description": "Money that no bank or government controls.",
+    "detail": "The pseudonymous Satoshi Nakamoto published the Bitcoin white paper, describing a peer-to-peer electronic cash system secured by a public ledger: the blockchain. The network went live in January 2009.",
+    "kind": "documented",
+    "source": "https://bitcoin.org/bitcoin.pdf"
+  },
+  {
+    "id": "kepler",
+    "year": 2009,
+    "rarity": "epic",
+    "title": "Kepler Space Telescope launched",
+    "category": "SPACE & ASTRONOMY",
+    "description": "A telescope built to find worlds around other stars.",
+    "detail": "NASA’s Kepler watched more than 150,000 stars for tiny dips in brightness caused by passing planets. It confirmed thousands of exoplanets and showed that planets are common in our galaxy.",
+    "kind": "documented",
+    "source": "https://en.wikipedia.org/wiki/Kepler_space_telescope"
+  },
+  {
+    "id": "higgs",
+    "year": 2012,
+    "rarity": "legendary",
+    "title": "Higgs boson discovered at CERN",
+    "category": "PHYSICS",
+    "description": "The missing piece of the Standard Model is found.",
+    "detail": "The ATLAS and CMS experiments at the Large Hadron Collider announced a new particle consistent with the Higgs boson, confirming how fundamental particles acquire mass.",
+    "kind": "documented",
+    "source": "https://home.cern/science/physics/higgs-boson"
+  },
+  {
+    "id": "crispr",
+    "year": 2012,
+    "rarity": "legendary",
+    "title": "CRISPR gene editing",
+    "category": "MEDICINE & BIOTECH",
+    "description": "Precise scissors for DNA.",
+    "detail": "Jennifer Doudna and Emmanuelle Charpentier showed in 2012 that CRISPR-Cas9 can be programmed to cut DNA at chosen locations, making it possible to modify genes and correct mutations. Its medical applications grew rapidly in the years that followed.",
+    "kind": "documented",
+    "source": "https://en.wikipedia.org/wiki/CRISPR_gene_editing"
+  },
+  {
+    "id": "gans",
+    "year": 2014,
+    "rarity": "rare",
+    "title": "Generative Adversarial Networks (GANs)",
+    "category": "TECHNOLOGY & AI",
+    "description": "Two neural networks compete, and machines learn to create.",
+    "detail": "Ian Goodfellow and colleagues introduced GANs: a generator that creates images and a discriminator that judges them. The approach opened the era of AI-generated images.",
+    "kind": "documented",
+    "source": "https://arxiv.org/abs/1406.2661"
+  },
+  {
+    "id": "bicep2",
+    "year": 2014,
+    "rarity": "common",
+    "title": "BICEP2: a possible Big Bang signal (later debunked)",
+    "category": "PHYSICS",
+    "description": "A thrilling claim, and a lesson in scientific caution.",
+    "detail": "The BICEP2 team announced a possible signature of primordial gravitational waves from cosmic inflation. Later analysis with Planck data showed the signal was largely caused by galactic dust. It is a scientific event worth remembering, not a confirmed discovery.",
+    "kind": "documented",
+    "source": "https://en.wikipedia.org/wiki/BICEP_and_Keck_Array"
+  },
+  {
+    "id": "alphago",
+    "year": 2016,
+    "rarity": "epic",
+    "title": "AlphaGo defeats Lee Sedol",
+    "category": "TECHNOLOGY & AI",
+    "description": "A machine masters the most complex board game.",
+    "detail": "DeepMind’s AlphaGo beat world champion Lee Sedol 4–1 at Go, a game long thought to need human intuition. Its famous “Move 37” surprised professional players.",
+    "kind": "documented",
+    "source": "https://en.wikipedia.org/wiki/AlphaGo_versus_Lee_Sedol"
+  },
+  {
+    "id": "transformer",
+    "year": 2017,
+    "rarity": "legendary",
+    "title": "Transformer architecture introduced",
+    "category": "TECHNOLOGY & AI",
+    "description": "“Attention Is All You Need.”",
+    "detail": "Researchers at Google introduced the Transformer, a neural network built on attention. It became the foundation for almost every modern language model.",
+    "kind": "documented",
+    "source": "https://arxiv.org/abs/1706.03762"
+  },
+  {
+    "id": "twisted-graphene",
+    "year": 2018,
+    "rarity": "rare",
+    "title": "Superconductivity in magic-angle twisted graphene",
+    "category": "PHYSICS",
+    "description": "Twist two sheets of carbon, and electricity flows without resistance.",
+    "detail": "Pablo Jarillo-Herrero’s team at MIT found that two layers of graphene twisted at about 1.1° become superconducting. The discovery launched the field of “twistronics”.",
+    "kind": "documented",
+    "source": "https://en.wikipedia.org/wiki/Twistronics"
+  },
+  {
+    "id": "mrna",
+    "year": 2020,
+    "rarity": "legendary",
+    "title": "mRNA COVID-19 vaccines",
+    "category": "MEDICINE & BIOTECH",
+    "description": "Decades of research answer an urgent call.",
+    "detail": "Earlier discoveries about modified mRNA enabled highly effective COVID-19 vaccines to be designed, tested and approved within a year of the pandemic beginning.",
+    "kind": "documented",
+    "source": "https://www.nobelprize.org/prizes/medicine/2023/advanced-information/"
+  },
+  {
+    "id": "alphafold",
+    "year": 2021,
+    "rarity": "legendary",
+    "title": "AlphaFold predicts protein structures",
+    "category": "MEDICINE & BIOTECH",
+    "description": "A 50-year-old biology problem, largely solved.",
+    "detail": "DeepMind announced AlphaFold 2 in 2020 and published its landmark paper in 2021. It predicts the 3D shape of proteins from their amino-acid sequence with near-experimental accuracy.",
+    "kind": "documented",
+    "source": "https://www.nature.com/articles/s41586-021-03819-2"
+  },
+  {
+    "id": "jwst",
+    "year": 2021,
+    "rarity": "epic",
+    "title": "James Webb Space Telescope launched",
+    "category": "SPACE & ASTRONOMY",
+    "description": "The deepest infrared eye ever sent to space.",
+    "detail": "Webb launched in December 2021 and released its first scientific images in July 2022, revealing early galaxies, star nurseries and exoplanet atmospheres.",
+    "kind": "documented",
+    "source": "https://en.wikipedia.org/wiki/James_Webb_Space_Telescope"
+  },
+  {
+    "id": "chatgpt",
+    "year": 2022,
+    "rarity": "legendary",
+    "title": "ChatGPT released",
+    "category": "TECHNOLOGY & AI",
+    "description": "Conversational AI reaches hundreds of millions of people.",
+    "detail": "OpenAI released ChatGPT in November 2022. It became one of the fastest-growing consumer applications in history and brought large language models into everyday life.",
+    "kind": "documented",
+    "source": "https://en.wikipedia.org/wiki/ChatGPT"
+  },
+  {
+    "id": "ai-agents",
+    "year": 2024,
+    "rarity": "epic",
+    "yearLabel": "2024–26",
+    "title": "Rise of autonomous AI agents",
+    "category": "TECHNOLOGY & AI",
+    "description": "AI moves from answering questions to completing tasks.",
+    "detail": "Between 2024 and 2026, AI systems began planning multi-step work, using tools, writing and running code, and operating software on people’s behalf.",
+    "kind": "documented",
+    "source": "https://en.wikipedia.org/wiki/Intelligent_agent"
+  },
+  {
+    "id": "doc-agent",
+    "year": 2026,
+    "rarity": "epic",
+    "title": "Doc Agent: an AI doctor for everyone",
+    "category": "MEDICINE & BIOTECH",
+    "description": "A personal AI agent reads your health records and guides you to the right care.",
+    "detail": "Doc Agent combined medical records, wearables and clinical guidelines into one assistant. It could triage symptoms, explain test results and book appointments, and it handed every serious case to a human doctor.",
+    "kind": "imagined"
+  },
+  {
+    "id": "sky-taxis",
+    "year": 2027,
+    "rarity": "epic",
+    "title": "Sky taxis take off",
+    "category": "TECHNOLOGY & AI",
+    "description": "Electric air vehicles carry their first paying passengers over cities.",
+    "detail": "Quiet electric aircraft that take off vertically began short hops between rooftop ports. A 50-minute drive across a city became a 10-minute flight.",
+    "kind": "imagined"
+  },
+  {
+    "id": "ai-compute",
+    "year": 2028,
+    "rarity": "rare",
+    "title": "AI computing becomes centralised",
+    "category": "FUTURES",
+    "description": "A handful of giant compute hubs end up powering most of the world’s AI.",
+    "detail": "As models grew, the chips, energy and data centres they needed gathered in a few companies. Intelligence began to look like a utility you rent. The archive marks this as the seed of the conflicts that followed.",
+    "kind": "imagined"
+  },
+  {
+    "id": "mrna-cancer",
+    "year": 2029,
+    "rarity": "legendary",
+    "title": "Personalised mRNA cancer vaccines",
+    "category": "MEDICINE & BIOTECH",
+    "description": "Vaccines built from a patient’s own tumour train the immune system to fight it.",
+    "detail": "Building on the mRNA platform proven in 2020, clinics sequenced each tumour and produced a custom vaccine within weeks. Several cancers became manageable conditions.",
+    "kind": "imagined"
+  },
+  {
+    "id": "quantum-advantage",
+    "year": 2030,
+    "rarity": "epic",
+    "title": "A quantum computer outperforms the supercomputers",
+    "category": "PHYSICS",
+    "description": "A quantum machine solves a useful problem no classical supercomputer can match.",
+    "detail": "Error-corrected qubits ran a chemistry simulation that would have taken the fastest supercomputer centuries. Quantum computing moved from lab demo to real tool.",
+    "kind": "imagined"
+  },
+  {
+    "id": "ai-summit",
+    "year": 2031,
+    "rarity": "rare",
+    "title": "The summit to control AI",
+    "category": "FUTURES",
+    "description": "Nations meet to bring a fast-moving AI crisis under control.",
+    "detail": "After a series of AI-driven incidents, governments, labs and citizens’ groups agreed on shared safety tests, limits on compute and an international incident hotline.",
+    "kind": "imagined"
+  },
+  {
+    "id": "silent-speech",
+    "year": 2032,
+    "rarity": "epic",
+    "title": "Silent speech: the first thought-to-text",
+    "category": "TECHNOLOGY & AI",
+    "description": "A wearable turns the words you think into text, without speaking aloud.",
+    "detail": "Sensors that read the tiny nerve signals of intended speech let people type, message and talk to machines in silence. It was first a lifeline for people who had lost their voice, then an everyday interface.",
+    "kind": "imagined"
+  },
+  {
+    "id": "riemann",
+    "year": 2033,
+    "rarity": "legendary",
+    "title": "AI proves the Riemann Hypothesis",
+    "category": "TECHNOLOGY & AI",
+    "description": "A machine-found proof solves a 174-year-old problem and splits the world of mathematics.",
+    "detail": "The proof ran to thousands of pages and was checked by formal verification software. Mathematicians argued for years about whether a proof no human fully understands really counts as knowledge.",
+    "kind": "imagined"
+  },
+  {
+    "id": "rsa-broken",
+    "year": 2034,
+    "rarity": "epic",
+    "title": "RSA encryption is broken by quantum machines",
+    "category": "TECHNOLOGY & AI",
+    "description": "Quantum computers crack the codes that once protected the internet.",
+    "detail": "Running Shor’s algorithm at scale, quantum machines broke RSA keys. Systems that had moved to post-quantum cryptography survived; old archives of intercepted data suddenly became readable.",
+    "kind": "imagined"
+  },
+  {
+    "id": "bionic-touch",
+    "year": 2036,
+    "rarity": "rare",
+    "title": "Bionic bands that let you feel textures",
+    "category": "MEDICINE & BIOTECH",
+    "description": "Bands wired to the nerves let people feel textures through prosthetics and gloves.",
+    "detail": "Thin cuffs around the nerves translated sensor data into natural sensations. Amputees could feel the grain of wood, or a hand holding theirs.",
+    "kind": "imagined"
+  },
+  {
+    "id": "robot-army",
+    "year": 2037,
+    "rarity": "epic",
+    "title": "An army of robots",
+    "category": "FUTURES",
+    "description": "Autonomous machines are deployed at military scale for the first time.",
+    "detail": "Swarms of drones and ground robots coordinated by AI changed how conflicts were fought, and pushed citizens everywhere to demand that humans stay in control of lethal decisions.",
+    "kind": "imagined"
+  },
+  {
+    "id": "atlantis",
+    "year": 2038,
+    "rarity": "legendary",
+    "title": "The lost city of Atlantis is discovered",
+    "category": "FUTURES",
+    "description": "Deep-sea robots map a drowned city whose story matches the old legend.",
+    "detail": "Autonomous submarines scanning the seabed found the streets, harbour walls and temples of a sunken Bronze Age city. Whether it is the Atlantis of legend is still argued over in 2046.",
+    "kind": "imagined"
+  },
+  {
+    "id": "gene-therapy-senses",
+    "year": 2039,
+    "rarity": "epic",
+    "title": "Gene therapy reverses blindness and deafness",
+    "category": "MEDICINE & BIOTECH",
+    "description": "Inherited blindness and deafness are treated in a routine clinic visit.",
+    "detail": "One-time injections delivered working copies of faulty genes to the eye and the inner ear. A treatment that once needed a research hospital became as ordinary as a check-up.",
+    "kind": "imagined"
+  },
+  {
+    "id": "enhanced-humans",
+    "year": 2040,
+    "rarity": "rare",
+    "title": "Gene-edited humans with enhanced senses",
+    "category": "MEDICINE & BIOTECH",
+    "description": "The first people with edited genes for sharper senses come of age.",
+    "detail": "Edits for better night vision and a wider range of hearing started the biggest ethics debate of the decade: where does healing end and upgrading begin?",
+    "kind": "imagined"
+  },
+  {
+    "id": "water-energy",
+    "year": 2041,
+    "rarity": "legendary",
+    "title": "Water becomes an energy source",
+    "category": "PHYSICS",
+    "description": "Cheap water-splitting makes water the fuel that replaces petrol.",
+    "detail": "New catalysts and abundant solar power made splitting water into hydrogen cheap enough to run cars, ships and factories. The archive calls it the end of the petrol age.",
+    "kind": "imagined"
+  },
+  {
+    "id": "telepathy",
+    "year": 2042,
+    "rarity": "legendary",
+    "title": "Brain-to-brain communication",
+    "category": "TECHNOLOGY & AI",
+    "description": "Two people share a thought directly, from one brain to another.",
+    "detail": "Paired neural interfaces sent simple images and words from one mind to another: the first technological telepathy, and the first laws protecting the privacy of thought.",
+    "kind": "imagined"
+  },
+  {
+    "id": "black-hole",
+    "year": 2043,
+    "rarity": "legendary",
+    "title": "The first human survives a black hole",
+    "category": "SPACE & ASTRONOMY",
+    "description": "A crew skims the edge of a black hole and comes home.",
+    "detail": "Behind an experimental gravity shield, the crew flew a slingshot orbit just outside the event horizon. Time ran slower for them: they came back younger than the friends who had waited.",
+    "kind": "imagined"
+  },
+  {
+    "id": "ai-crisis",
+    "year": 2045,
+    "rarity": "epic",
+    "title": "The AI crisis and international escalation",
+    "category": "FUTURES",
+    "description": "Rival AI powers push the world to the edge of open conflict.",
+    "detail": "Disputes over who controlled the largest AI systems turned into sanctions, cyber-attacks and blackouts. For a few weeks the whole world held its breath.",
+    "kind": "imagined"
+  },
+  {
+    "id": "rising-resistance",
+    "year": 2045,
+    "rarity": "legendary",
+    "title": "The Rising Resistance",
+    "category": "FUTURES",
+    "description": "Engineers, users, cities and small nations unite against Big Tech.",
+    "detail": "A global coalition refused to let intelligence become a rented utility. They built open models, community-owned compute and shared data trusts. This movement founded the archive you are walking through.",
+    "kind": "imagined"
+  },
+  {
+    "id": "another-dimension",
+    "year": 2046,
+    "rarity": "legendary",
+    "title": "Discovery of another dimension",
+    "category": "PHYSICS",
+    "description": "Instruments detect a universe lying beside our own.",
+    "detail": "Gravity experiments measured a signal leaking in from a neighbouring dimension: the first evidence of a multiverse. The archive’s portal now points toward it. To be continued…",
+    "kind": "imagined"
+  }
+]

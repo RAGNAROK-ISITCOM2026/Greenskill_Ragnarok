@@ -103,4 +103,4 @@ Pour montrer de **vrais projets** : bouton de chargement → `livraison/rapport-
 - Que le C# est corrigé ou mesuré **dans le projet** : il est diagnostiqué, et mesuré seulement sur une **reproduction** .NET 8.
 - « 0 faux positif » sans préciser : c'est sur **nos** pièges ; sur microblog il y a 1 faux positif connu (`field.widget`).
 - Que les Wh sont mesurés : ce sont des **hypothèses sourcées** (BILAN.md, section 5).
-- Que le skill a été testé sur le sujet national (pas encore sorti au moment de cette démo).
+- Que la correction du sujet national est mesurée dans le navigateur : c'est une **reproduction** Node (352 → 90 rendus par chasse de 90 s).

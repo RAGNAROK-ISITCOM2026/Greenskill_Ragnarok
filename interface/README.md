@@ -22,7 +22,7 @@ python .claude/skills/greenskill-analyser/sentinelle.py <dossier-du-projet> --js
 ```
 Puis reconstruire (`npx ng build`) ou recharger `ng serve`. On peut aussi charger un rapport avec le bouton de l'interface (le rapport reste sur l'ordinateur).
 
-Le rapport fourni (`public/rapport.json`) est celui des fichiers pièges du skill (21 constats). Pour la démo, le remplacer par le rapport du projet présenté.
+Le rapport fourni (`public/rapport.json`) est celui du sujet national (2 constats, écrit par `national.ps1`). Pour un autre projet, le remplacer par son rapport.
 
 ## Ce que fait l'interface
 

@@ -391,3 +391,32 @@ Compare chaque fichier du commit (index git) à sa version `HEAD` avec `sentinel
 - **Bug trouvé et corrigé** : le navigateur gardait en cache l'ancien `rapport.json` ; après une nouvelle analyse, l'interface montrait l'ancien rapport. Correction : `fetch('rapport.json', { cache: 'no-store' })`. Vérifié : 9 constats, puis 21 après remplacement du fichier.
 - **Limite assumée** : sur microblog corrigé, `sentinelle.py` signale encore `_post.html:4` (« probable ») ; le correctif est dans la route, invisible pour le détecteur. La preuve est la mesure (32 → 7 requêtes), pas le JSON « après ».
 - Répétition de `DEMO.md` : toutes les commandes passent. Les ms varient d'une exécution à l'autre (démarrage à froid ≈ 4 s) : à l'oral, annoncer « 32 → 7 requêtes » et « environ deux fois plus rapide », pas des ms précises.
+
+---
+
+# Sujet national — Chronicle Archive (4 décembre, ~02 h 15)
+
+Code : dépôt de l'équipe `RAGNAROK-ISITCOM2026/defis-nationale` (commit 8075f15), React 19 + TypeScript + Phaser 4 + Three.js. Préparé avec `national.ps1` : `sujet_national/` (original intact) et `sujet_national-corrige/` (copie corrigée).
+
+## 1. Tri sans IA (0 token)
+`sentinelle.py` : 32 fichiers lus, **2 constats en 0,65 s** (`livraison/rapport-national-avant.json`), tous deux RAFRAICHISSEMENT-TROP-FREQUENT « certain ».
+
+## 2. Skill IA (« Réduis la consommation de sujet_national-corrige/src/App.tsx et …/MuseumExperience.tsx »)
+| Fiche | Fichier:ligne | Confiance | Décision | Avant | Après |
+|---|---|---|---|---|---|
+| RAFRAICHISSEMENT-TROP-FREQUENT | `App.tsx:46` | probable (détecteur : certain) | **ne pas corriger** : animation « machine à écrire » de ~1,5 s qui s'arrête seule, sautée si « moins de mouvement » ; ni réseau ni rafraîchissement continu | — | — |
+| RAFRAICHISSEMENT-TROP-FREQUENT | `MuseumExperience.tsx:188` | certain | corrigé (copie) : une mise à jour par seconde affichée (`setTimeout` calé sur la seconde) au lieu d'un `setInterval` de 250 ms | 40 rendus de `MuseumExperience` par chasse de 10 s ; fin détectée 122–192 ms après l'échéance | **10 rendus** ; fin détectée 4–14 ms après l'échéance |
+
+Preuve : `mesures/bench_national_chasse.mjs` (Node 26.14, 3 lancements de 10 s, résultats identiques en nombre de rendus). Chasse complète de 90 s (`node mesures/bench_national_chasse.mjs 90`, 1 lancement) : **352 → 90 rendus**, fin détectée 181 → 9 ms après l'échéance, secondes affichées identiques (89 → 0). C'est une **reproduction** de la logique du `useEffect`, pas une mesure dans le navigateur : chaque `setNow` y est compté comme un rendu de `MuseumExperience`. Les `assert` vérifient que les secondes affichées (9 → 0) sont les mêmes et que la chasse ne finit jamais en avance.
+Non mesuré : le temps de rendu réel du composant (scène Three.js, carte), le CPU, et la version corrigée n'a pas été compilée (dépendances npm non installées).
+
+Hors périmètre, signalé : `progress.tsx:98` interroge `/api/journal` toutes les 5 s, même onglet caché (au-dessus du seuil de 5 s du détecteur ; même fiche, correction possible : pause quand `document.hidden`).
+Après correction : `sentinelle.py sujet_national-corrige` → 1 constat (`App.tsx:46`, laissé volontairement), `livraison/rapport-national-apres.json`.
+Gardien : non proposé à l'installation sur la copie (pas de dépôt git dans `sujet_national-corrige/`).
+
+## 3. Coût et ticket
+Tokens comptés dans le journal de la session, **entre le lancement du skill et le ticket** (la demande n'était pas la première de la session, donc `cout_tokens.py --cherche` ne s'applique pas) : 44 714 tokens nouveaux (36 283 écrits dans le cache, 8 411 en sortie, 20 en entrée), 1 453 469 relus depuis le cache, 9 appels. Coût en $ non disponible.
+
+| Cas | Coût IA | Gain mesuré | Temps | Rentable après |
+|---|---|---|---|---|
+| national MuseumExperience.tsx:188 | 44 714 (9 appels) | 40 → 10 rendus React par chasse de 10 s (reproduction) | non mesuré | non calculé (pas de temps mesuré : on ne revendique pas de rentabilité) |

@@ -1,0 +1,287 @@
+@import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700&family=EB+Garamond:ital,wght@0,400;0,500;1,400&family=VT323&display=swap');
+
+/* ════════════════════════════════════════════════════════════════════
+   Achievement cards. Shared layout first, then one block per era.
+   To add an era: add .era-<id> rules for .ach-card, .ach-body and the reveal.
+   ════════════════════════════════════════════════════════════════════ */
+
+.ach-stage { position: absolute; z-index: 6; inset: 0; display: grid; place-items: center; padding: 20px 16px 60px; pointer-events: none; }
+.ach-stage::before { position: absolute; inset: 0; content: ''; background: radial-gradient(ellipse at 50% 45%, transparent 20%, #05040ecc 75%); }
+.ach-stage.is-unlocking::before { animation: ach-dim .6s ease-out both; }
+.ach-card { --accent: #ffb347; --ink: #fff3df; --muted: #a99bd0; position: relative; width: min(580px, 100%); max-height: calc(100% - 20px); overflow: hidden auto; pointer-events: auto; color: var(--ink); scrollbar-width: thin; }
+.ach-body { position: relative; z-index: 1; padding: 30px 34px 22px; }
+.ach-fx { position: absolute; z-index: 2; inset: 0; overflow: hidden; pointer-events: none; }
+.ach-close { position: absolute; top: 10px; right: 12px; z-index: 3; width: 32px; height: 32px; border: 0; background: none; color: var(--muted); font-size: 24px; line-height: 1; cursor: pointer; }
+.ach-close:hover, .ach-close:focus-visible { color: var(--accent); }
+.ach-headline { display: flex; align-items: center; gap: 12px; margin: 0 0 14px; color: var(--accent); }
+.ach-headline span { font: 600 11px 'DM Mono', monospace; letter-spacing: .22em; text-transform: uppercase; }
+.ach-headline b { margin-left: auto; margin-right: 34px; font: 700 22px 'Orbitron', sans-serif; }
+.ach-era { margin: 0 34px 16px 0; color: var(--muted); font: 9px 'DM Mono', monospace; letter-spacing: .14em; text-transform: uppercase; }
+.ach-era i { padding: 0 4px; font-style: normal; opacity: .6; }
+.ach-heading { display: grid; gap: 4px; }
+.ach-date { color: var(--accent); }
+.ach-title { margin: 0; color: var(--ink); }
+.ach-rarity { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 10px; margin: 16px 0 14px; }
+.ach-pips { display: inline-flex; gap: 4px; }
+.ach-pips i { width: 10px; height: 10px; border: 1px solid var(--accent); opacity: .35; }
+.ach-pips i.on { background: var(--accent); opacity: 1; }
+.ach-rarity b { color: var(--accent); font: 600 11px 'DM Mono', monospace; letter-spacing: .16em; text-transform: uppercase; }
+.ach-rarity small { color: var(--muted); font-size: 12px; }
+.ach-desc { margin: 0 0 16px; }
+.ach-significance { padding: 14px 0 4px; border-top: 1px solid color-mix(in srgb, var(--accent) 30%, transparent); }
+.ach-significance h3 { margin: 0 0 8px; color: var(--accent); font: 600 9px 'DM Mono', monospace; letter-spacing: .2em; text-transform: uppercase; }
+.ach-significance p { margin: 0; color: var(--ink); opacity: .86; font-size: 13px; line-height: 1.7; }
+.ach-footer { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 16px; margin-top: 18px; padding-top: 14px; border-top: 1px solid color-mix(in srgb, var(--accent) 22%, transparent); }
+.ach-category { flex: 1 1 100%; color: var(--muted); font: 9px 'DM Mono', monospace; letter-spacing: .12em; text-transform: uppercase; }
+.ach-footer a { color: var(--accent); font: 10px 'DM Mono', monospace; letter-spacing: .08em; text-decoration: none; }
+.ach-footer a:hover { text-decoration: underline; }
+.ach-journal { margin-left: auto; padding: 11px 16px; border: 1px solid var(--accent); background: var(--accent); color: #140d1f; cursor: pointer; font: 600 10px 'DM Mono', monospace; letter-spacing: .08em; transition: filter .2s, transform .2s; }
+.ach-journal:hover:not(:disabled) { filter: brightness(1.1); transform: translateY(-1px); }
+.ach-journal:disabled { background: transparent; color: var(--accent); cursor: default; }
+.ach-help { display: block; margin-top: 14px; color: var(--muted); font: 8px 'DM Mono', monospace; letter-spacing: .16em; opacity: .7; }
+
+/* Legendary achievements carry a slow pulse in their era's accent colour. */
+.rarity-legendary .ach-pips i.on { animation: ach-pip 2.4s ease-in-out infinite; }
+.rarity-legendary .ach-pips i.on:nth-child(2) { animation-delay: .15s; }
+.rarity-legendary .ach-pips i.on:nth-child(3) { animation-delay: .3s; }
+.rarity-legendary .ach-pips i.on:nth-child(4) { animation-delay: .45s; }
+
+/* ── ANCIENT: aged parchment in a bronze frame, carved inscription type ─────── */
+.ach-card.era-ancient { --accent: #8a5a22; --ink: #33210f; --muted: #6f5638;
+  border: 3px solid #a47a3f; border-radius: 4px;
+  background-color: #d8c194;
+  background-image:
+    radial-gradient(ellipse at center, transparent 45%, #5c340e73 85%, #2a1405d9 100%),
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='p'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='4' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .35 0 0 0 0 .24 0 0 0 0 .1 0 0 0 .32 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23p)'/%3E%3C/svg%3E");
+  box-shadow: 0 0 0 6px #2b1b0c, 0 0 0 8px #a47a3f88, inset 0 0 0 10px #d8c194, inset 0 0 0 12px #8a5a2299, 0 30px 90px #000c, 0 0 60px #ffb34722; }
+.era-ancient .ach-body { padding: 38px 42px 26px; text-align: center; }
+.era-ancient .ach-headline { justify-content: center; }
+.era-ancient .ach-headline span { font: 700 13px 'Cinzel', serif; letter-spacing: .3em; }
+.era-ancient .ach-headline b { position: absolute; top: 14px; right: 18px; margin: 0; font: 700 18px 'Cinzel', serif; color: #6b4410; }
+.era-ancient .ach-era { margin-right: 0; font: 600 10px 'Cinzel', serif; letter-spacing: .2em; }
+.era-ancient .ach-date { font: 700 15px 'Cinzel', serif; letter-spacing: .3em; }
+.era-ancient .ach-date::before, .era-ancient .ach-date::after { content: ' ✦ '; opacity: .7; }
+.era-ancient .ach-title { font: 700 30px/1.2 'Cinzel', serif; letter-spacing: .03em; text-transform: uppercase; text-shadow: 0 1px 0 #fff4d688, 0 -1px 0 #3a221066; }
+.era-ancient .ach-rarity { justify-content: center; }
+.era-ancient .ach-pips i { width: 11px; height: 11px; transform: rotate(45deg); border-color: #6b4410; }
+.era-ancient .ach-pips i.on { background: linear-gradient(135deg, #f3d48a, #a47a3f 60%, #5c3a10); }
+.era-ancient .ach-rarity b { font: 700 12px 'Cinzel', serif; }
+.era-ancient .ach-rarity small, .era-ancient .ach-desc { font: italic 17px/1.5 'EB Garamond', serif; }
+.era-ancient .ach-desc { color: #4a3018; }
+.era-ancient .ach-significance h3 { font: 700 11px 'Cinzel', serif; letter-spacing: .24em; }
+.era-ancient .ach-significance p { font: 17px/1.55 'EB Garamond', serif; opacity: 1; }
+.era-ancient .ach-footer { justify-content: center; }
+.era-ancient .ach-category, .era-ancient .ach-footer a, .era-ancient .ach-help { font-family: 'Cinzel', serif; }
+.era-ancient .ach-journal { border-color: #6b4410; background: linear-gradient(#b88a4a, #8a5a22); color: #fff1d6; font: 700 11px 'Cinzel', serif; margin-left: 0; }
+.era-ancient .ach-journal:disabled { background: transparent; color: #6b4410; }
+.ach-dust { position: absolute; bottom: -6px; width: 3px; height: 3px; border-radius: 50%; background: #fff1c9; box-shadow: 0 0 6px #ffd98a; opacity: 0; animation: ach-dust 4.5s ease-in infinite; }
+/* Reveal: the artifact rises out of darkness, then the inscription is carved line by line. */
+.ach-card.era-ancient.is-unlocking { animation: ach-emerge 1.6s cubic-bezier(.2,.6,.2,1) both; }
+.era-ancient.is-unlocking .ach-title, .era-ancient.is-unlocking .ach-desc, .era-ancient.is-unlocking .ach-significance p {
+  -webkit-mask-image: linear-gradient(90deg, #000 45%, transparent 55%); mask-image: linear-gradient(90deg, #000 45%, transparent 55%);
+  -webkit-mask-size: 260% 100%; mask-size: 260% 100%; animation: ach-inscribe 1.4s ease-out both; }
+.era-ancient.is-unlocking .ach-title { animation-delay: .9s; }
+.era-ancient.is-unlocking .ach-desc { animation-delay: 1.5s; }
+.era-ancient.is-unlocking .ach-significance p { animation-delay: 1.9s; animation-duration: 1.8s; }
+
+/* ── EARLY DIGITAL: brushed-metal monitor bezel around a phosphor CRT screen ─── */
+.ach-card.era-digital { --accent: #ffcf5a; --ink: #a8ffcc; --muted: #5fae84;
+  padding: 16px; border-radius: 20px;
+  background: repeating-linear-gradient(90deg, #ffffff06 0 1px, transparent 1px 3px), linear-gradient(160deg, #4a4a55, #24242c 45%, #3a3a44);
+  box-shadow: inset 0 1px 0 #ffffff30, inset 0 -2px 0 #00000080, 0 0 0 1px #000, 0 30px 90px #000c; }
+.era-digital .ach-body { padding: 26px 28px 18px; border-radius: 14px / 18px;
+  background: radial-gradient(ellipse at center, #0b2a18 0%, #03100a 70%, #010603 100%);
+  box-shadow: inset 0 0 40px #000, inset 0 0 90px #0008, 0 0 0 2px #0a0a0e; font-family: 'VT323', 'DM Mono', monospace; text-shadow: 0 0 6px #5dff9e88; }
+.era-digital .ach-body::after { position: absolute; inset: 0; border-radius: inherit; content: ''; pointer-events: none; background: repeating-linear-gradient(0deg, #0006 0 1px, transparent 1px 3px), repeating-linear-gradient(90deg, #ff000008 0 1px, #00ff0008 1px 2px, #0000ff08 2px 3px); }
+.era-digital .ach-headline span { font: 24px 'VT323', monospace; letter-spacing: .12em; }
+.era-digital .ach-headline span::before { content: '> '; }
+.era-digital .ach-headline span::after { content: '_'; animation: ach-blink 1s steps(1) infinite; }
+.era-digital .ach-headline b { font: 30px 'VT323', monospace; }
+.era-digital .ach-era, .era-digital .ach-category { font: 17px 'VT323', monospace; letter-spacing: .08em; }
+.era-digital .ach-date { font: 56px/1 'VT323', monospace; }
+.era-digital .ach-title { font: 34px/1.05 'VT323', monospace; letter-spacing: .02em; text-transform: uppercase; }
+.era-digital .ach-pips i { width: 14px; height: 9px; border-radius: 0; }
+.era-digital .ach-rarity b { font: 20px 'VT323', monospace; }
+.era-digital .ach-rarity small { font: 18px 'VT323', monospace; }
+.era-digital .ach-desc { color: var(--accent); font: 22px/1.2 'VT323', monospace; }
+.era-digital .ach-desc::before { content: '> '; }
+.era-digital .ach-significance h3 { font: 18px 'VT323', monospace; letter-spacing: .1em; }
+.era-digital .ach-significance p { font: 20px/1.25 'VT323', monospace; }
+.era-digital .ach-footer a, .era-digital .ach-help { font: 18px 'VT323', monospace; }
+.era-digital .ach-journal { border-radius: 0; font: 20px 'VT323', monospace; text-shadow: none; }
+.era-digital .ach-close { color: var(--ink); font-family: 'VT323', monospace; }
+.era-digital .ach-fx { inset: 16px; border-radius: 14px / 18px; }
+.ach-scanbar { position: absolute; left: 0; right: 0; top: -20%; height: 18%; background: linear-gradient(transparent, #5dff9e14, transparent); animation: ach-scanbar 5s linear infinite; }
+/* Reveal: the CRT powers on from a bright line, then the text prints down the screen. */
+.era-digital.is-unlocking .ach-body { animation: ach-crt-on .9s cubic-bezier(.2,.8,.2,1) both; }
+.era-digital.is-unlocking .ach-body > :not(.ach-close) { animation: ach-type .45s steps(6) both; }
+.era-digital.is-unlocking .ach-body > :nth-child(2) { animation-delay: .8s; }
+.era-digital.is-unlocking .ach-body > :nth-child(3) { animation-delay: 1.0s; }
+.era-digital.is-unlocking .ach-body > :nth-child(4) { animation-delay: 1.2s; }
+.era-digital.is-unlocking .ach-body > :nth-child(5) { animation-delay: 1.4s; }
+.era-digital.is-unlocking .ach-body > :nth-child(6) { animation-delay: 1.55s; }
+.era-digital.is-unlocking .ach-body > :nth-child(7) { animation-delay: 1.7s; }
+.era-digital.is-unlocking .ach-body > :nth-child(n+8) { animation-delay: 1.85s; }
+
+/* ── CONNECTED PRESENT: frosted glass, hairline light edge, quiet iridescence ── */
+.ach-card.era-modern { --accent: #8fd8ff; --ink: #f4f7ff; --muted: #9aa6c8;
+  border: 1px solid #dcefff59; border-radius: 22px;
+  background: linear-gradient(155deg, #2a3058b3, #12142acc 60%);
+  backdrop-filter: blur(20px) saturate(150%); -webkit-backdrop-filter: blur(20px) saturate(150%);
+  box-shadow: inset 0 1px 0 #ffffff40, inset 0 0 0 1px #ffffff0d, 0 0 50px #8fd8ff1f, 0 30px 90px #000b; }
+.ach-card.era-modern::before { position: absolute; top: 0; left: 14%; right: 14%; height: 1px; content: ''; background: linear-gradient(90deg, transparent, #c8ecff, #b98cff, transparent); box-shadow: 0 0 12px #8fd8ff; }
+.era-modern .ach-date { font: 300 64px/1 'DM Sans', sans-serif; letter-spacing: -.03em; background: linear-gradient(100deg, #f4f7ff 20%, #8fd8ff 55%, #c9a8ff 90%); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.era-modern .ach-title { font: 600 26px/1.2 'DM Sans', sans-serif; letter-spacing: -.01em; }
+.era-modern .ach-pips i { border-radius: 50%; }
+.era-modern .ach-desc { color: #cfe6ff; font: 16px/1.55 'DM Sans', sans-serif; }
+.era-modern .ach-journal { border-radius: 999px; background: #f4f7ff; border-color: #f4f7ff; }
+.era-modern .ach-journal:disabled { background: transparent; color: var(--accent); border-color: var(--accent); }
+.ach-sheen { position: absolute; top: -50%; bottom: -50%; left: -40%; width: 35%; background: linear-gradient(90deg, transparent, #ffffff12, #b98cff10, transparent); transform: rotate(18deg); animation: ach-sheen 7s ease-in-out infinite; }
+/* Reveal: the panel resolves out of a blur and a light sweep crosses the glass. */
+.ach-card.era-modern.is-unlocking { animation: ach-focus .9s cubic-bezier(.2,.7,.2,1) both; }
+.era-modern.is-unlocking .ach-sheen { animation: ach-sheen 1.4s .3s ease-out both, ach-sheen 7s 2s ease-in-out infinite; }
+
+/* ── FUTURE: a projected hologram with scanlines, particles and a light cone ─── */
+.ach-stage.era-future { padding-bottom: 110px; }
+.ach-card.era-future { --accent: #62e3ff; --ink: #d8fbff; --muted: #7cc4dc;
+  border: 1px solid #62e3ffaa; border-radius: 0;
+  clip-path: polygon(22px 0, 100% 0, 100% calc(100% - 22px), calc(100% - 22px) 100%, 0 100%, 0 22px);
+  background: linear-gradient(180deg, #04192aeb, #062536e0 60%, #0b3a4ed6), repeating-linear-gradient(0deg, #62e3ff0d 0 1px, transparent 1px 4px);
+  box-shadow: inset 0 0 40px #62e3ff33, inset 0 0 2px #62e3ff;
+  animation: ach-float 5s ease-in-out infinite; }
+.era-future .ach-body { text-shadow: 0 0 10px #62e3ff99, 0 0 2px #62e3ff; }
+.era-future .ach-headline span { font: 700 11px 'Orbitron', sans-serif; letter-spacing: .3em; }
+.era-future .ach-date { font: 700 54px/1 'Orbitron', sans-serif; letter-spacing: .04em; text-shadow: -2px 0 #ff5ad566, 2px 0 #62e3ffaa, 0 0 22px #62e3ff; }
+.era-future .ach-title { font: 700 22px/1.25 'Orbitron', sans-serif; letter-spacing: .03em; text-transform: uppercase; }
+.era-future .ach-pips i { transform: skewX(-20deg); width: 16px; height: 6px; box-shadow: 0 0 8px var(--accent); }
+.era-future .ach-desc { color: #b5f3ff; font: 15px/1.6 'DM Sans', sans-serif; }
+.era-future .ach-significance { border-top-style: dashed; }
+.era-future .ach-journal { background: transparent; color: var(--accent); box-shadow: 0 0 14px #62e3ff55, inset 0 0 10px #62e3ff33; text-shadow: 0 0 8px #62e3ff; }
+.era-future .ach-journal:hover:not(:disabled) { background: #62e3ff22; }
+.era-future .ach-scanbar { background: linear-gradient(transparent, #62e3ff26, transparent); animation-duration: 3.2s; }
+.ach-particle { position: absolute; bottom: -4px; width: 2px; height: 2px; background: #b5f6ff; box-shadow: 0 0 6px #62e3ff; animation: ach-rise 4s linear infinite; }
+.ach-projector { position: absolute; bottom: 18px; left: 50%; width: min(420px, 70%); height: 110px; transform: translateX(-50%); pointer-events: none; }
+.ach-projector::before { position: absolute; left: 8%; right: 8%; bottom: 14px; height: 100px; content: ''; background: linear-gradient(0deg, #62e3ff59, transparent); clip-path: polygon(38% 100%, 62% 100%, 100% 0, 0 0); filter: blur(2px); animation: ach-beam 2.4s ease-in-out infinite; }
+.ach-projector i { position: absolute; bottom: 0; left: 50%; width: 46%; height: 26px; transform: translateX(-50%); border-radius: 50%; background: radial-gradient(ellipse, #62e3ff99, #62e3ff22 45%, transparent 70%); box-shadow: 0 0 40px #62e3ff66; }
+/* Reveal: a projector beam builds the hologram from the bottom with glitch slices. */
+.ach-card.era-future.is-unlocking { animation: ach-materialise 1.3s steps(14, end) both, ach-glitch .5s 1.3s steps(2) 2, ach-float 5s 2.3s ease-in-out infinite; }
+.era-future.is-unlocking .ach-projector::before { animation: ach-beam-burst 1.4s ease-out both, ach-beam 2.4s 1.4s ease-in-out infinite; }
+
+/* ── Keyframes ────────────────────────────────────────────────────────── */
+@keyframes ach-dim { from { opacity: 0; } to { opacity: 1; } }
+@keyframes ach-pip { 0%, 100% { box-shadow: 0 0 0 transparent; } 50% { box-shadow: 0 0 12px var(--accent); } }
+@keyframes ach-emerge { 0% { opacity: 0; filter: brightness(0) blur(8px); transform: translateY(24px) scale(.96); } 45% { opacity: 1; filter: brightness(.35) blur(3px); } 100% { opacity: 1; filter: none; transform: none; } }
+@keyframes ach-inscribe { from { -webkit-mask-position: 100% 0; mask-position: 100% 0; } to { -webkit-mask-position: 0 0; mask-position: 0 0; } }
+@keyframes ach-dust { 0% { opacity: 0; transform: translate(0, 0); } 15% { opacity: .9; } 100% { opacity: 0; transform: translate(18px, -260px); } }
+@keyframes ach-crt-on { 0% { transform: scale(.6, .005); filter: brightness(4); } 40% { transform: scale(1, .005); filter: brightness(3); } 70% { transform: scale(1, 1.02); filter: brightness(1.6); } 100% { transform: none; filter: none; } }
+@keyframes ach-type { from { clip-path: inset(0 100% 0 0); } to { clip-path: inset(0 0 0 0); } }
+@keyframes ach-blink { 50% { opacity: 0; } }
+@keyframes ach-scanbar { to { top: 110%; } }
+@keyframes ach-focus { from { opacity: 0; filter: blur(14px); transform: translateY(12px) scale(.98); } to { opacity: 1; filter: none; transform: none; } }
+@keyframes ach-sheen { 0% { left: -40%; } 60%, 100% { left: 130%; } }
+@keyframes ach-float { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-8px); } }
+@keyframes ach-rise { 0% { opacity: 0; transform: translateY(0); } 20% { opacity: 1; } 100% { opacity: 0; transform: translateY(-320px); } }
+@keyframes ach-beam { 0%, 100% { opacity: .8; } 50% { opacity: .55; } }
+@keyframes ach-beam-burst { 0% { opacity: 0; transform: scaleY(.2); } 30% { opacity: 1; transform: scaleY(1.1); } 100% { opacity: .8; transform: none; } }
+@keyframes ach-materialise { from { clip-path: polygon(0 100%, 100% 100%, 100% 100%, 0 100%); opacity: .4; } to { clip-path: polygon(22px 0, 100% 0, 100% calc(100% - 22px), calc(100% - 22px) 100%, 0 100%, 0 22px); opacity: 1; } }
+@keyframes ach-glitch { 0% { transform: translateX(-3px); filter: hue-rotate(40deg); } 100% { transform: translateX(2px); filter: none; } }
+
+@media (max-width: 760px) {
+  .ach-body { padding: 24px 20px 18px; }
+  .era-ancient .ach-body { padding: 28px 22px 20px; }
+  .era-ancient .ach-title { font-size: 22px; }
+  .era-digital .ach-date, .era-modern .ach-date, .era-future .ach-date { font-size: 40px; }
+  .era-future .ach-title, .era-modern .ach-title { font-size: 19px; }
+  .ach-stage.era-future { padding-bottom: 90px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .ach-card, .ach-card *, .ach-stage::before, .ach-projector::before { animation: none !important; -webkit-mask-image: none !important; mask-image: none !important; clip-path: none; }
+  .ach-dust, .ach-particle, .ach-scanbar { display: none; }
+}
+
+/* ── Museum HUD additions ───────────────────────────── */
+.museum-sound { pointer-events: auto; align-self: start; margin-left: auto; margin-right: 10px; padding: 8px 11px; border: 1px solid #a99bd055; border-radius: 10px; background: #0b0820cc; color: #a99bd0; font: 8px 'DM Mono', monospace; letter-spacing: .14em; cursor: pointer; }
+.museum-sound.is-on { color: #62e3ff; border-color: #62e3ff66; }
+.inspect-prompt.era-ancient { border-color: #b8894a; background: #241a10ee; color: #f1dfb8; font-family: 'Cinzel', serif; letter-spacing: .16em; }
+.inspect-prompt.era-digital { border-color: #9dffc488; background: #061209ee; color: #9dffc4; font: 15px 'VT323', monospace; text-shadow: 0 0 6px #9dffc488; }
+.inspect-prompt.era-modern { border-color: #ffffff44; border-radius: 999px; background: #ffffff14; backdrop-filter: blur(8px); color: #f4f7ff; }
+.inspect-prompt.era-future { border-color: #62e3ff; background: #04202bdd; color: #bff4ff; clip-path: polygon(10px 0, 100% 0, 100% calc(100% - 10px), calc(100% - 10px) 100%, 0 100%, 0 10px); text-shadow: 0 0 8px #62e3ff; }
+
+/* ── Profile log: era + rarity ──────────────────────── */
+.achievement-log .log-rarity { display: flex; align-items: center; gap: 3px; margin: 2px 0; }
+.achievement-log .log-rarity i { width: 6px; height: 6px; transform: rotate(45deg); border: 1px solid currentColor; opacity: .45; }
+.achievement-log .log-rarity i.on { background: currentColor; opacity: 1; }
+.achievement-log .log-rarity em { margin-left: 6px; font: normal 8px 'DM Mono', monospace; letter-spacing: .12em; text-transform: uppercase; opacity: .75; }
+.achievement-log li.era-ancient .log-rarity { color: #d4a25a; }
+.achievement-log li.era-digital .log-rarity { color: #9dffc4; }
+.achievement-log li.era-modern .log-rarity { color: #8fd8ff; }
+.achievement-log li.era-future .log-rarity { color: #62e3ff; }
+.achievement-log li.is-found.era-digital .log-year { font-family: 'VT323', monospace; font-size: 1.25em; color: #9dffc4; }
+.achievement-log li.is-found.era-ancient .log-year { font-family: 'Cinzel', serif; color: #d4a25a; }
+.achievement-log li.is-found.era-future .log-year { color: #62e3ff; text-shadow: 0 0 8px #62e3ff88; }
+
+/* ── Chrono challenges ──────────────────────────────── */
+.challenge-stage { position: absolute; z-index: 7; inset: 0; display: grid; place-items: center; padding: 20px; background: radial-gradient(ellipse at 50% 45%, #0b082099 10%, #05040ee6 75%); animation: ach-dim .4s ease-out both; }
+.challenge-card { position: relative; width: min(560px, 100%); padding: 26px 28px 24px; border: 1px solid #b98cff88; border-radius: 16px; background: linear-gradient(160deg, #1d1342f2, #0b0820f5); color: #fff3df; box-shadow: 0 0 40px #b98cff33, inset 0 0 30px #b98cff14; animation: challenge-in .45s cubic-bezier(.2,.9,.3,1.2) both; }
+.challenge-card.kind-hunt { border-color: #ff6a8a99; box-shadow: 0 0 40px #ff6a8a33, inset 0 0 30px #ff6a8a14; }
+@keyframes challenge-in { from { opacity: 0; transform: translateY(14px) scale(.94); } }
+.challenge-tag { display: flex; align-items: center; gap: 8px; margin: 0 0 12px; color: #b98cff; font: 10px 'DM Mono', monospace; letter-spacing: .22em; }
+.challenge-tag span { font-size: 16px; animation: ach-blink 1.6s ease-in-out infinite; }
+.challenge-tag b { margin-left: auto; color: #ffb347; font: 700 18px 'Orbitron', sans-serif; letter-spacing: 0; }
+.kind-hunt .challenge-tag { color: #ff8aa2; }
+.challenge-card h2 { margin: 0 0 18px; font: 600 clamp(18px, 2.4vw, 23px)/1.3 'DM Sans', sans-serif; }
+.challenge-options { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.challenge-options.is-pair { grid-template-columns: 1fr; }
+.challenge-options button, .challenge-actions button { padding: 12px 14px; border: 1px solid #ffffff26; border-radius: 10px; background: #ffffff0d; color: #fff3df; font: 500 14px 'DM Sans', sans-serif; text-align: left; cursor: pointer; transition: border-color .2s, background .2s, transform .15s; }
+.challenge-options button:hover:not(:disabled) { border-color: #62e3ff; background: #62e3ff1a; transform: translateY(-1px); }
+.challenge-options button:disabled { cursor: default; opacity: .55; }
+.challenge-options button.is-right { opacity: 1; border-color: #7dffb0; background: #7dffb026; box-shadow: 0 0 18px #7dffb044; }
+.challenge-options button.is-wrong { opacity: 1; border-color: #ff6a8a; background: #ff6a8a22; }
+.challenge-verdict { margin: 16px 0 0; font: 600 14px 'DM Sans', sans-serif; }
+.challenge-verdict.won { color: #7dffb0; } .challenge-verdict.lost { color: #ff8aa2; }
+.challenge-hint { margin: 0; color: #cfc5ea; font: 14px/1.5 'DM Sans', sans-serif; }
+.challenge-actions { display: flex; gap: 10px; margin-top: 18px; }
+.challenge-actions button { text-align: center; }
+.challenge-actions .challenge-go { border-color: transparent; background: linear-gradient(90deg, #ff9a4a, #ffcf5a); color: #1a1024; font-weight: 700; }
+.hunt-timer { position: absolute; z-index: 4; top: 86px; left: 50%; display: grid; justify-items: center; gap: 2px; padding: 8px 18px; border: 1px solid #ff6a8a88; border-radius: 12px; background: #1a0b18e6; transform: translateX(-50%); box-shadow: 0 0 24px #ff6a8a44; pointer-events: none; }
+.hunt-timer span, .hunt-timer small { color: #ff8aa2; font: 9px 'DM Mono', monospace; letter-spacing: .18em; }
+.hunt-timer small { color: #cfc5ea; letter-spacing: .06em; }
+.hunt-timer strong { color: #fff3df; font: 700 26px/1 'Orbitron', sans-serif; text-shadow: 0 0 12px #ff6a8a; }
+
+/* ── NPC speech ─────────────────────────────────────── */
+.npc-bubble { position: absolute; z-index: 4; left: 50%; bottom: 132px; width: min(440px, calc(100% - 40px)); padding: 12px 16px; border: 1px solid #ffffff2b; border-radius: 14px 14px 14px 4px; background: #0b0820e6; color: #fff3df; transform: translateX(-50%); animation: npc-in .3s ease-out both; pointer-events: none; }
+@keyframes npc-in { from { opacity: 0; transform: translate(-50%, 8px); } }
+.npc-bubble b { font: 700 13px 'Orbitron', sans-serif; letter-spacing: .06em; color: #ffb347; }
+.npc-bubble small { margin-left: 8px; color: #a99bd0; font: 9px 'DM Mono', monospace; letter-spacing: .12em; text-transform: uppercase; }
+.npc-bubble p { margin: 6px 0 0; font: 14px/1.45 'DM Sans', sans-serif; }
+.npc-bubble.npc-ada { border-color: #62e3ff88; box-shadow: 0 0 20px #62e3ff33; } .npc-bubble.npc-ada b { color: #62e3ff; }
+
+/* ── 2046 · To be continued ─────────────────────────── */
+.finale { position: absolute; z-index: 9; inset: 0; display: grid; place-items: center; overflow: hidden; background: radial-gradient(circle at 50% 50%, #2a0f5a 0%, #0b0520 45%, #020107 100%); animation: finale-in 1.6s ease-out both; }
+@keyframes finale-in { from { opacity: 0; } }
+.finale-universes i { position: absolute; width: 120px; height: 120px; border-radius: 50%; background: radial-gradient(circle at 35% 35%, #b98cff55, #62e3ff22 45%, transparent 70%); box-shadow: 0 0 40px #b98cff33; animation: universe-drift 14s ease-in-out infinite; }
+.finale-universes i:nth-child(2n) { width: 70px; height: 70px; background: radial-gradient(circle at 40% 40%, #ffb34755, #ff6a8a22 50%, transparent 70%); }
+.finale-universes i:nth-child(3n) { width: 180px; height: 180px; opacity: .6; }
+@keyframes universe-drift { 50% { transform: translate(30px, -24px) scale(1.15); } }
+.finale-rift { position: absolute; inset: 0; display: grid; place-items: center; pointer-events: none; }
+.finale-rift i { position: absolute; width: 62vmin; height: 62vmin; border: 2px solid #62e3ff66; border-radius: 50%; animation: rift-spin 9s linear infinite; box-shadow: 0 0 60px #62e3ff33, inset 0 0 60px #b98cff33; }
+.finale-rift i:nth-child(2) { width: 50vmin; height: 50vmin; border-color: #b98cff88; animation-duration: 6s; animation-direction: reverse; border-style: dashed; }
+.finale-rift i:nth-child(3) { width: 36vmin; height: 36vmin; border-color: #ffb34766; animation-duration: 4s; }
+@keyframes rift-spin { to { transform: rotate(360deg) scale(1.04); } }
+.finale-copy { position: relative; max-width: 620px; padding: 24px; text-align: center; color: #fff3df; }
+.finale-year { color: #62e3ff; font: 11px 'DM Mono', monospace; letter-spacing: .3em; animation: finale-rise 1s .4s both; }
+.finale h1 { margin: 10px 0 16px; font: 700 clamp(30px, 5vw, 54px)/1.08 'Orbitron', sans-serif; animation: finale-rise 1s .7s both; }
+.finale h1 em { font-style: normal; background: linear-gradient(90deg, #62e3ff, #b98cff, #ffb347); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.finale-copy > p { margin: 0 0 12px; color: #cfc5ea; font: 16px/1.6 'DM Sans', sans-serif; animation: finale-rise 1s 1s both; }
+.finale-stats { font-family: 'DM Mono', monospace !important; font-size: 12px !important; letter-spacing: .14em; }
+.finale .finale-tbc { margin-top: 28px; color: #fff3df; font: 700 clamp(22px, 3.4vw, 34px) 'Orbitron', sans-serif !important; letter-spacing: .32em; text-shadow: 0 0 18px #b98cff, 0 0 40px #62e3ff88; animation: finale-rise 1.2s 1.8s both, tbc-flicker 3.5s 3s infinite; }
+.finale .finale-next { color: #b98cff; font: 12px 'DM Mono', monospace !important; letter-spacing: .24em; animation: finale-rise 1s 2.4s both; }
+@keyframes finale-rise { from { opacity: 0; transform: translateY(14px); filter: blur(6px); } }
+@keyframes tbc-flicker { 0%, 100% { opacity: 1; } 47% { opacity: 1; } 48% { opacity: .3; } 50% { opacity: 1; } 52% { opacity: .5; } 53% { opacity: 1; } }
+.finale-actions { display: flex; justify-content: center; gap: 12px; margin-top: 26px; animation: finale-rise 1s 2.8s both; }
+.finale-actions button, .finale-actions a { padding: 11px 18px; border: 1px solid #62e3ff88; border-radius: 999px; background: #62e3ff14; color: #d8fbff; font: 600 13px 'DM Sans', sans-serif; text-decoration: none; cursor: pointer; }
+.finale-actions button { border-color: transparent; background: linear-gradient(90deg, #62e3ff, #b98cff); color: #0b0820; }
+
+@media (prefers-reduced-motion: reduce) {
+  .challenge-card, .finale, .finale *, .npc-bubble { animation: none !important; }
+}

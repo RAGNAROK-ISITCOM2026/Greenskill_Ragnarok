@@ -1,0 +1,17 @@
+{
+  "outil": "sentinelle.py (GreenSkill, sans IA, 0 token)",
+  "dossier": "sujet_national-corrige",
+  "date": "2026-12-04T02:16:47",
+  "duree_s": 0.06,
+  "fichiers_lus": 32,
+  "fichiers_illisibles": [],
+  "constats": [
+    {
+      "fichier": "src/App.tsx",
+      "ligne": 46,
+      "fiche": "RAFRAICHISSEMENT-TROP-FREQUENT",
+      "confiance": "certain",
+      "message": "setInterval toutes les 28 ms"
+    }
+  ]
+}
