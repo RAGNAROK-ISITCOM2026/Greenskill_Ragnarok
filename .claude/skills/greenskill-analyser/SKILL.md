@@ -37,8 +37,16 @@ Si la décision dépend d'une taille ou d'une fréquence que le code ne montre p
 Pour chaque correction, mesure **une** grandeur avant et après : temps (ms), nombre de requêtes SQL, nombre de requêtes réseau, ou octets transférés. Outils : `bench_avant_apres.py` (SQL, concaténation), `bench_reseau_modele.py` (réseau, modèle). Sur une vraie app FastAPI, propose `mesure_fastapi.py` : il ajoute à chaque réponse le temps (`X-Temps-ms`) et le nombre de requêtes SQL (`X-Requetes-SQL`). Pour du code qui tourne dans le navigateur (React, Angular, JavaScript), charge `mesure_navigateur.js` en premier dans une copie de la page (ou colle-le dans la console) : il compte les requêtes `fetch`/XHR, les minuteries encore actives, les modifications du DOM, les graphiques créés et, avec un `<Profiler>`, les rendus React (seulement en mode développement ou avec le build « profiling » de React : en production, React ne les signale pas). Fais le même scénario avant et après, et compare `greenskill.rapport()`. Si tu ne peux pas mesurer, écris « non mesuré » et ne revendique aucun gain.
 Si tu écris ton propre script de mesure, enregistre-le dans le dossier `mesures/` du projet (pas dans un dossier temporaire), avec un `assert` qui vérifie que le résultat avant et après est identique, et cite son chemin dans `constat.md`. La preuve doit pouvoir être relancée.
 
-## Étape 5 — Constat d'état
+## Étape 5 — Constat d'état et ticket
 Ajoute les résultats dans `constat.md` (un tableau : fiche, fichier:ligne, confiance, décision, mesure avant, mesure après).
+Puis termine par le **ticket** de chaque correction appliquée : ce qu'elle a coûté en IA, ce qu'elle rapporte, et quand elle devient rentable.
+`python .claude/skills/greenskill-analyser/ticket.py --cas "<fichier ou route>" --session "<début de la demande de l'utilisateur>" --gain "<mesure avant → après>"`
+Ajoute `--ms-avant` et `--ms-apres` seulement si le temps a été **mesuré** (sinon le ticket écrit « seuil non calculé », et tu ne revendiques aucune rentabilité), et `--par-jour` si l'utilisateur connaît la fréquence d'exécution. Montre le ticket dans ta réponse et colle la ligne `--md` dans `constat.md`.
 
 ## Étape 6 — Enrichir la collection
 Si tu trouves un gaspillage qu'aucune fiche ne couvre, propose une nouvelle fiche (même format) et, si possible, une nouvelle règle pour `sentinelle.py`.
+
+## Étape 7 — Proposer le gardien (une fois par projet)
+Si le projet est un dépôt git et que le gardien n'y est pas installé (pas de `.git/hooks/pre-commit` qui contient « Gardien GreenSkill »), propose-le en une phrase, **sans l'installer sans accord** :
+`python .claude/skills/greenskill-analyser/gardien.py --installer`
+À chaque commit, il compare le code avant/après avec `sentinelle.py` (0 token) et bloque seulement les **nouveaux** gaspillages « certain » ; le code ancien ne bloque jamais. Contournement assumé : `git commit --no-verify`.

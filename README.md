@@ -10,14 +10,35 @@ Un restaurateur de musée ne repeint pas un tableau entier. Il **examine**, **do
 
 > Une correction sans mesure n'est pas validée.
 
-## Comment ça marche (6 étapes)
+## Comment ça marche (7 étapes)
 
 1. **Repérage sans IA** : `sentinelle.py` scanne le code en moins d'une seconde (0,15 à 0,4 s mesurés sur nos projets), sans consommer d'IA.
 2. **Diagnostic** : pour chaque alerte, l'IA donne le fichier:ligne, une fiche, une confiance (`certain` ou `probable`) et une décision (`corriger` ou `ne pas corriger`), avec une phrase simple.
 3. **Correction minimale** : l'IA montre un diff avant/après. **Rien n'est modifié sans l'accord du développeur.**
 4. **Preuve mesurée** : temps, nombre de requêtes SQL ou réseau. Sinon, elle écrit « non mesuré » et ne revendique aucun gain.
-5. **Constat d'état** : les résultats vont dans `constat.md`.
+5. **Constat d'état et ticket** : les résultats vont dans `constat.md`, avec un **ticket** par correction : tokens dépensés, gain mesuré, et à partir de combien d'exécutions la correction rembourse l'énergie de l'IA.
 6. **Enrichir la collection** : l'IA propose une nouvelle fiche si elle trouve un gaspillage inconnu.
+7. **Le gardien** : l'IA propose d'installer un hook git qui bloque, à 0 token, tout **nouveau** gaspillage « certain » à chaque commit. Les problèmes corrigés ne reviennent pas.
+
+### Le ticket de chaque correction (`ticket.py`)
+```
+python .claude/skills/greenskill-analyser/ticket.py --cas "microblog /explore" --session "Réduis la consommation de la route explore" --gain "32 → 7 requêtes SQL" --ms-avant 22.3 --ms-apres 11.7 --par-jour 1000
+```
+```
+│ Coût IA        : 70 206 tokens, 17 appels, 1,04 $        │
+│ Énergie IA     : ≈ 5,1 à 42,5 Wh (hypothèses)            │
+│ Gain mesuré    : 32 → 7 requêtes SQL                     │
+│ Temps          : 22,3 → 11,7 ms par exécution            │
+│ Rentable après : 87 000 à 722 000 exécutions (à          │
+│                  1 000/jour : 3 mois à 2,0 ans)          │
+```
+Même formule et mêmes hypothèses sourcées que `BILAN.md` (section 5). Sans temps **mesuré**, il écrit « seuil non calculé » au lieu d'inventer une rentabilité. `--session` lit les tokens dans le journal de Claude Code (via `cout_tokens.py`).
+
+### Le gardien (`gardien.py`)
+```
+python .claude/skills/greenskill-analyser/gardien.py --installer
+```
+À chaque `git commit`, il compare chaque fichier modifié avant/après avec `sentinelle.py`. Un **nouveau** constat « certain » bloque le commit et indique la fiche à lire ; un « probable » donne un simple avertissement ; le code ancien ne bloque jamais. Testé dans un dépôt de test : code ancien accepté, `useEffect` sans dépendances bloqué puis accepté une fois corrigé, concaténation « probable » acceptée avec avertissement, `fetch` en boucle bloqué, `--no-verify` pour passer outre.
 
 **Pourquoi un détecteur sans IA ?** C'est notre choix d'éco-conception, il n'est pas demandé par le défi. Le tri rapide est gratuit, et l'IA ne réfléchit que sur ce qui a été signalé.
 
@@ -58,6 +79,8 @@ python .claude/skills/greenskill-analyser/sentinelle.py pieges --score
 python .claude/skills/greenskill-analyser/sentinelle.py <dossier> --json rapport.json
 python .claude/skills/greenskill-analyser/bench_avant_apres.py
 python .claude/skills/greenskill-analyser/bench_reseau_modele.py
+python .claude/skills/greenskill-analyser/ticket.py --help
+python .claude/skills/greenskill-analyser/gardien.py --installer
 ```
 
 ## Interface web : le Musée des 11 salles (`interface/`)
@@ -186,7 +209,9 @@ Conditions : Python 3.10, Windows, SQLite en mémoire, données factices. Détai
 | `mesures/bench_musee_api.py` | Preuve avant/après de la correction de `atelier/musee_api.py` |
 | `open_source/microblog/`, `open_source/microblog-corrige/` | Projet open source analysé : original et copie corrigée |
 | `mesures/bench_microblog_n1.py`, `mesures/requirements-microblog.txt` | Preuve avant/après sur microblog `/explore`, et ses dépendances |
-| `mesures/cout_tokens.py` | Coût en tokens d'une session Claude Code |
+| `mesures/cout_tokens.py` | Coût en tokens d'une session Claude Code (copie dans le skill : `cout_tokens.py`) |
+| `.claude/skills/greenskill-analyser/ticket.py` | Ticket d'une correction : tokens, gain mesuré, seuil de rentabilité |
+| `.claude/skills/greenskill-analyser/gardien.py` | Hook git : bloque les nouveaux gaspillages « certain » à chaque commit (0 token) |
 | `constat.md` | Rapport avec les mesures |
 | `BILAN.md` | Restitution : coût en tokens vs gain mesuré |
 | `DEMO.md` | Script de démo de 2 minutes |

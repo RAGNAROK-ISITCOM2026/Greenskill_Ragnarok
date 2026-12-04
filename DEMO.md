@@ -68,15 +68,17 @@ open_source/.venv-microblog/Scripts/python mesures/bench_microblog_n1.py
 
 ### 1:30 – 1:55 · Coût en tokens vs gain
 ```
-python mesures/cout_tokens.py --cherche "Réduis la consommation de la route explore"
+python .claude/skills/greenskill-analyser/ticket.py --cas "microblog /explore" --session "Réduis la consommation de la route explore" --gain "32 → 7 requêtes SQL" --ms-avant 22.3 --ms-apres 11.7 --par-jour 1000
 ```
-Ce qui s'affiche : `Skill(s) : greenskill-analyser`, `appels à l'IA : 17`, `dont hors relecture du cache : 70 206`, `coût équivalent API : 1.04 $`.
+Ce qui s'affiche : le **ticket** (70 206 tokens, 17 appels, 1,04 $ ; ≈ 5,1 à 42,5 Wh ; rentable après 87 000 à 722 000 exécutions, soit 3 mois à 2 ans à 1 000 visites par jour). Le skill produit ce ticket lui-même à la fin de chaque correction.
+
+Commande de secours (tokens seuls) : `python mesures/cout_tokens.py --cherche "Réduis la consommation de la route explore"`.
 
 Puis BILAN.md, section 5 :
 > « 70 206 tokens (1,04 $ au tarif de l'API), environ 5 à 42 Wh selon les hypothèses sourcées. Ordre de grandeur : rentable après **86 000 à 720 000 affichages** : 3 mois à 2 ans pour un site à 1 000 visites par jour. Et sur une petite liste, le skill a répondu « ne pas corriger » : jamais rentable. »
 
 ### 1:55 – 2:00 · Conclusion
-> « Chaque problème découvert par l'IA devient une règle gratuite du détecteur. Le coût en tokens baisse à chaque utilisation. »
+> « Chaque problème découvert par l'IA devient une règle gratuite du détecteur. Le coût en tokens baisse à chaque utilisation. Et le gardien, un hook git à 0 token, empêche ces problèmes de revenir au prochain commit. »
 
 ## Option : l'interface web (30 s, si le jury le demande)
 Préparer avant : `cd interface`, `npx ng build`, puis `python -m http.server 4200 --directory dist/greenskill/browser` et ouvrir `http://localhost:4200/`.
@@ -92,6 +94,7 @@ Cliquer « Copier le prompt » (« ✓ Prompt copié ! »). Pour la démo, mettr
 | Tri C# | `ProfileReader.cs:38 [CHARGEMENT-EXCESSIF]` |
 | Preuve | 25 auteurs : 32 → 7 requêtes, 22,3 → 11,7 ms · 5 auteurs : 12 → 7 requêtes, 14,7 → 11,7 ms · HTML identique |
 | Coût | 70 206 tokens (17 appels, 1,04 $ au tarif de l'API), skill `greenskill-analyser` |
+| Ticket | 70 206 tokens, 1,04 $ ; 87 000 – 722 000 exécutions (formule de BILAN.md, temps 22,3 → 11,7 ms) |
 | Rentabilité | 86 000 – 720 000 affichages (hypothèses : 0,3 – 2,5 Wh par appel, 20 W par cœur CPU) |
 
 ## Ce qu'il ne faut pas dire

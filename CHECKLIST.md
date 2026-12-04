@@ -31,6 +31,8 @@
 | `constat.md` avec mesures réelles | ✅ (à compléter avec le sujet national) |
 | `BILAN.md` (restitution officielle) | ✅ |
 | `DEMO.md` (script de 2 minutes) | ✅ |
+| Ticket par correction (`ticket.py`) : tokens vs gain vs seuil, produit par le skill (étape 5) | ✅ testé : microblog 87 000 – 722 000 (= BILAN), musée 10 000 – 85 000 (= BILAN), « seuil non calculé » sans temps mesuré |
+| Gardien (`gardien.py`, hook git, 0 token) | ✅ testé dans un dépôt de test (6 scénarios) ; bug Windows corrigé (`python3` du Microsoft Store) |
 | Interface web `interface/` (Angular, Musée des 11 salles) dans le dépôt | ✅ 6 tests, vérifiée dans un navigateur (copie du prompt, rapport invalide refusé) |
 | Zip `livraison/greenskill-secours.zip` (175 fichiers), testé : s'ouvre, sentinelle et les 2 preuves tournent depuis l'archive | ✅ à refaire après le sujet national |
 | Dépôt : seule Hadil (cheffe d'équipe) dépose | ⏳ donner le zip final à Hadil |

@@ -355,3 +355,31 @@ React 19.2.1, compilé avec esbuild (build « profiling » pour que `<Profiler o
 | Après (`AnyAsync` sur `Persons` puis sur `FollowedPeople`) | 2 | **4** | 0,12–0,16 ms |
 
 Résultat identique vérifié sur 6 cas (suivi, non suivi, relation inverse). Limites : base SQLite en mémoire (SQL Server dans le projet), données factices, pas le vrai projet.
+
+---
+
+# Ticket et gardien (4 décembre, ~01 h)
+
+## Ticket (`ticket.py`) — coût en tokens vs gain, à chaque correction
+Même formule et mêmes hypothèses que `BILAN.md` section 5 (0,3–2,5 Wh par appel d'IA ; 20 W par cœur ; temps gagné **mesuré**). Le skill l'appelle à l'étape 5 ; `--session` lit les tokens dans le journal de Claude Code.
+
+| Test | Résultat |
+|---|---|
+| microblog (17 appels, 22,3 → 11,7 ms) | 87 000 – 722 000 exécutions (BILAN : 86 000 – 720 000 ; écart d'arrondi : 10,6 ms ici, 10,7 ms dans BILAN) ; `seuils(17, 10.7)` = 85 794 – 714 953, vérifié par `assert` |
+| microblog avec `--session "Réduis la consommation de la route explore"` | lit 70 206 tokens, 17 appels, 1,04 $ dans le journal |
+| musée, modèle au démarrage (14 appels, 76 → 2 ms) | 10 000 – 85 000 exécutions (= BILAN) |
+| démo React (pas de temps mesuré) | « seuil non calculé (pas de temps mesuré : on ne revendique pas de rentabilité) » |
+| `legende` (join plus lent) | « ❌ pas de gain de temps mesuré : correction jamais rentable en énergie » |
+
+## Gardien (`gardien.py`) — hook git, 0 token
+Compare chaque fichier du commit (index git) à sa version `HEAD` avec `sentinelle.py` ; un constat est « nouveau » si sa ligne de code n'existait pas avec la même fiche. Testé dans un dépôt git jetable :
+
+| Scénario | Attendu | Résultat |
+|---|---|---|
+| B. modifier une autre ligne d'un fichier qui a déjà un `fetch` en boucle | accepté (le passé ne bloque pas) | ✅ accepté |
+| C. ajouter un `useEffect` sans dépendances avec `fetch` | bloqué, fiche REACT-EFFET | ✅ bloqué (`src/Galerie.tsx:11`) |
+| D. corriger (`}, []);`) | accepté | ✅ accepté |
+| E. ajouter une concaténation Python (probable) | avertissement, accepté | ✅ |
+| F. ajouter un `fetch` en boucle | bloqué ; accepté avec `--no-verify` | ✅ |
+
+**Bug trouvé par le test et corrigé** : sous Windows, `python3` est un raccourci vers le Microsoft Store qui ne lance rien ; le hook l'utilisait et tous les commits échouaient. Le hook essaie maintenant `python`, `python3`, `py` et vérifie que l'interpréteur fonctionne ; sans Python, il laisse passer le commit avec un message.

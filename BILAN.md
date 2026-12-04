@@ -14,6 +14,8 @@ Règle suivie partout : **mesuré** = relançable par un script du dépôt ; **h
 3. **Correction minimale, avec accord, sur une copie**, puis **preuve** : script dans `mesures/` avec un `assert` « résultat identique ».
 4. **Coût en tokens** : `mesures/cout_tokens.py` lit le journal de session de Claude Code.
 5. **Le détecteur apprend** : chaque nouveau cas trouvé par l'IA devient une fiche, puis une règle gratuite de `sentinelle.py`.
+6. **Un ticket par correction** (`ticket.py`) : le skill affiche lui-même, à la fin de chaque correction, les tokens dépensés, le gain mesuré et le seuil de rentabilité ci-dessous (section 5). La question « coût en token vs gain » reçoit une réponse **à chaque usage**, pas seulement dans ce bilan.
+7. **Le gardien** (`gardien.py`, hook git, 0 token) : une fois le code corrigé, tout **nouveau** gaspillage « certain » est bloqué au commit. Les tokens dépensés pour corriger ne sont pas perdus à la prochaine modification.
 
 ---
 
