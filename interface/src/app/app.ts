@@ -280,7 +280,8 @@ export class AppComponent implements OnInit {
 
     try {
 
-      const response = await fetch('rapport.json');
+      // no-store : toujours relire le fichier (sinon le navigateur réaffiche un ancien rapport après une nouvelle analyse)
+      const response = await fetch('rapport.json', { cache: 'no-store' });
 
       if (!response.ok) {
         throw new Error('Rapport introuvable');

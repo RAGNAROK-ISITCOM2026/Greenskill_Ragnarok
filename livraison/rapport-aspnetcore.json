@@ -1,0 +1,31 @@
+{
+  "outil": "sentinelle.py (GreenSkill, sans IA, 0 token)",
+  "dossier": "aspnetcore-realworld-example-app",
+  "date": "2026-12-04T01:39:04",
+  "duree_s": 0.21,
+  "fichiers_lus": 105,
+  "fichiers_illisibles": [],
+  "constats": [
+    {
+      "fichier": "src/Conduit/Features/Comments/Create.cs",
+      "ligne": 37,
+      "fiche": "CHARGEMENT-EXCESSIF",
+      "confiance": "probable",
+      "message": "collection Comments chargée en entier pour un simple .Add() (ligne 59)"
+    },
+    {
+      "fichier": "src/Conduit/Features/Profiles/ProfileReader.cs",
+      "ligne": 38,
+      "fiche": "CHARGEMENT-EXCESSIF",
+      "confiance": "probable",
+      "message": "collection Followers chargée en entier pour un simple .Any() (ligne 46) ; plusieurs Include : produit cartésien possible"
+    },
+    {
+      "fichier": "tests/Conduit.IntegrationTests/ApiTests.cs",
+      "ligne": 143,
+      "fiche": "RESEAU-BOUCLE",
+      "confiance": "certain",
+      "message": "Appel HTTP dans une boucle"
+    }
+  ]
+}

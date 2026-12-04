@@ -122,6 +122,22 @@ python .claude/skills/greenskill-analyser/sentinelle.py <dossier-du-projet> --js
 - `rapport-test-securite.json` : bien formé, mais du HTML et un `<script>` dans les textes → ils doivent s'afficher comme du texte, sans rien exécuter.
 Dossiers ignorés : `.git`, `node_modules`, `venv`/`.venv*`, `bin`, `obj`, `__pycache__`, et le code généré `dist`, `build`, `out`, `.next`, `.nuxt`, `.angular`, `coverage` ; fichiers `*.min.js`, `*.d.ts`, `*.map`.
 
+- `rapport-microblog.json` (2 constats, salle « Château ORM ») et `rapport-aspnetcore.json` (3 constats, salles « Bibliothèque Surchargée » et « Labyrinthe Réseau ») : rapports de **vrais projets open source**, à charger avec le bouton pour la démo (vérifiés dans l'interface). Dans le projet C#, l'alerte `ApiTests.cs:143` est dans un test : à ne pas corriger.
+
+**Limite à connaître** : relancer `sentinelle.py` sur un code corrigé ne fait pas toujours disparaître l'alerte. Sur microblog corrigé, `_post.html:4` reste signalé (« probable ») : la correction (`joinedload`) est dans la route, et le détecteur ne sait pas qu'une relation est déjà chargée. La preuve d'une correction, c'est la **mesure** (32 → 7 requêtes), pas le JSON.
+
+## Sujet national : tout préparer en une commande (`national.ps1`)
+
+```
+powershell -ExecutionPolicy Bypass -File national.ps1 -Source "C:\cheminerspp-nationale" -Ouvrir
+```
+1. copie le code dans `sujet_national/` (original, jamais modifié) et `sujet_national-corrige/` (pour les corrections), sans `node_modules`, `.git`, `dist`, `build` ; ne réécrase jamais une copie existante ;
+2. lance `sentinelle.py` → `livraison/rapport-national-avant.json` et `interface/public/rapport.json` ;
+3. affiche le résumé par fiche, les 3 fichiers les plus touchés et la phrase à taper dans Claude Code (« Réduis la consommation de sujet_national-corrige/… ») ;
+4. reconstruit l'interface et, avec `-Ouvrir`, l'ouvre dans le navigateur.
+
+Testé le 4 décembre sur une fausse application (avec un `node_modules` et un `dist` à ignorer) : 9 constats, affichés dans l'interface après rechargement.
+
 ## Mesurer sur une vraie app FastAPI
 
 Copier `mesure_fastapi.py` à côté de `main.py`, puis :

@@ -383,3 +383,11 @@ Compare chaque fichier du commit (index git) à sa version `HEAD` avec `sentinel
 | F. ajouter un `fetch` en boucle | bloqué ; accepté avec `--no-verify` | ✅ |
 
 **Bug trouvé par le test et corrigé** : sous Windows, `python3` est un raccourci vers le Microsoft Store qui ne lance rien ; le hook l'utilisait et tous les commits échouaient. Le hook essaie maintenant `python`, `python3`, `py` et vérifie que l'interpréteur fonctionne ; sans Python, il laisse passer le commit avec un message.
+
+## Préparation du sujet national et répétition de la démo (4 décembre)
+
+- `national.ps1` : copie le code national (`sujet_national/` intact, `sujet_national-corrige/` pour les corrections, sans `node_modules`/`.git`/`dist`/`build`), lance `sentinelle.py`, écrit `livraison/rapport-national-avant.json`, le met dans l'interface et affiche la phrase à donner à Claude. Testé sur une fausse application : 9 constats, code généré ignoré, code de sortie 0.
+- Rapports de vrais projets pour l'interface : `livraison/rapport-microblog.json` (2 constats) et `livraison/rapport-aspnetcore.json` (3 constats), vérifiés dans le navigateur.
+- **Bug trouvé et corrigé** : le navigateur gardait en cache l'ancien `rapport.json` ; après une nouvelle analyse, l'interface montrait l'ancien rapport. Correction : `fetch('rapport.json', { cache: 'no-store' })`. Vérifié : 9 constats, puis 21 après remplacement du fichier.
+- **Limite assumée** : sur microblog corrigé, `sentinelle.py` signale encore `_post.html:4` (« probable ») ; le correctif est dans la route, invisible pour le détecteur. La preuve est la mesure (32 → 7 requêtes), pas le JSON « après ».
+- Répétition de `DEMO.md` : toutes les commandes passent. Les ms varient d'une exécution à l'autre (démarrage à froid ≈ 4 s) : à l'oral, annoncer « 32 → 7 requêtes » et « environ deux fois plus rapide », pas des ms précises.

@@ -32,13 +32,15 @@
 | `BILAN.md` (restitution officielle) | ✅ |
 | `DEMO.md` (script de 2 minutes) | ✅ |
 | Ticket par correction (`ticket.py`) : tokens vs gain vs seuil, produit par le skill (étape 5) | ✅ testé : microblog 87 000 – 722 000 (= BILAN), musée 10 000 – 85 000 (= BILAN), « seuil non calculé » sans temps mesuré |
+| Script `national.ps1` (code national → copies, JSON, résumé, interface) | ✅ testé sur une fausse application ; prêt pour le vrai code |
+| Répétition de `DEMO.md` (4 décembre) | ✅ toutes les commandes passent ; ms variables : annoncer « 32 → 7 requêtes » et « environ 2× plus rapide » |
 | Gardien (`gardien.py`, hook git, 0 token) | ✅ testé dans un dépôt de test (6 scénarios) ; bug Windows corrigé (`python3` du Microsoft Store) |
 | Interface web `interface/` (Angular, Musée des 11 salles) dans le dépôt | ✅ 6 tests, vérifiée dans un navigateur (copie du prompt, rapport invalide refusé) |
 | Zip `livraison/greenskill-secours.zip` (175 fichiers), testé : s'ouvre, sentinelle et les 2 preuves tournent depuis l'archive | ✅ à refaire après le sujet national |
 | Dépôt : seule Hadil (cheffe d'équipe) dépose | ⏳ donner le zip final à Hadil |
 
 ## 4. Reste à faire, par priorité
-1. **Sujet national** : demander à Hadil le dossier ; sentinelle (0 token) → « Réduis la consommation de … » sur les zones signalées → correction sur une copie avec preuve → `cout_tokens.py` → `constat.md` et `BILAN.md`.
+1. **Sujet national** : demander à Hadil le dossier, puis `powershell -ExecutionPolicy Bypass -File national.ps1 -Source <dossier> -Ouvrir` ; sentinelle (0 token) → « Réduis la consommation de … » sur les zones signalées → correction sur une copie avec preuve → `cout_tokens.py` → `constat.md` et `BILAN.md`.
 2. **Mesure React** : ✅ testée sur `mesures/demo_react/` (rendus comptés avec le build « profiling » de React ; en production, 0). À refaire sur le sujet national.
 3. Refaire le zip final, le vérifier, le donner à Hadil. Mettre le rapport du sujet national dans `interface/public/rapport.json` et reconstruire l'interface.
 4. Optionnel : .NET 10 pour mesurer `ProfileReader.cs` dans le vrai projet ; tester sentinelle sur un vrai projet React open source.

@@ -1,0 +1,24 @@
+{
+  "outil": "sentinelle.py (GreenSkill, sans IA, 0 token)",
+  "dossier": "microblog",
+  "date": "2026-12-04T01:39:04",
+  "duree_s": 0.12,
+  "fichiers_lus": 52,
+  "fichiers_illisibles": [],
+  "constats": [
+    {
+      "fichier": "app/templates/_post.html",
+      "ligne": 4,
+      "fiche": "ORM-PARESSEUX",
+      "confiance": "probable",
+      "message": "post.author lu à chaque tour de boucle (lignes 4, 5, 10, 11 ; boucles index.html:9, messages.html:5, search.html:5, user.html:40) : requête cachée par l'ORM ? vérifier joinedload / select_related"
+    },
+    {
+      "fichier": "app/templates/bootstrap_wtf.html",
+      "ligne": 64,
+      "fiche": "ORM-PARESSEUX",
+      "confiance": "probable",
+      "message": "field.widget lu à chaque tour de boucle (lignes 64 ; boucles bootstrap_wtf.html:63) : requête cachée par l'ORM ? vérifier joinedload / select_related"
+    }
+  ]
+}

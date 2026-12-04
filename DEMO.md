@@ -18,6 +18,8 @@ Tout se lance depuis la racine `greenskill-lab` (ou depuis le dossier `greenskil
 5. **BILAN.md** ouvert à la section 5 (seuil de rentabilité).
 6. Copier les commandes ci-dessous dans un bloc-notes, pour ne rien taper à la main.
 
+**Répétition du 4 décembre (toutes les commandes lancées)** : tri microblog ✅ (0,4 s), tri C# ✅ (0,4–0,5 s ; **4 s au tout premier lancement à froid** : lancer chaque commande une fois avant la démo), diff ✅, preuve microblog ✅ (environ 30 s : la lancer **avant** et garder le résultat à l'écran), ticket ✅, commande de secours `cout_tokens.py` ✅.
+
 ## Le déroulé
 
 ### 0:00 – 0:10 · Accroche
@@ -62,9 +64,9 @@ git diff --no-index open_source/microblog/app/main/routes.py open_source/microbl
 ```
 open_source/.venv-microblog/Scripts/python mesures/bench_microblog_n1.py
 ```
-> « Même page, mêmes données, HTML identique. **32 requêtes SQL → 7**, 22,3 → 11,7 ms avec 25 auteurs. »
+> « Même page, mêmes données, HTML identique. **32 requêtes SQL → 7** avec 25 auteurs, et le temps est à peu près divisé par deux. »
 
-(Les millisecondes varient d'une machine à l'autre ; le nombre de requêtes, lui, ne bouge pas.)
+(Les millisecondes varient avec la charge de la machine : 22,3 → 11,7 ms au calme, 39–43 → 21–23 ms lors de la répétition du 4 décembre, avec d'autres programmes ouverts. Ne pas lire les ms à voix haute : annoncer « 32 → 7 requêtes » et « environ deux fois plus rapide ». Le nombre de requêtes, lui, ne bouge jamais.)
 
 ### 1:30 – 1:55 · Coût en tokens vs gain
 ```
@@ -84,7 +86,7 @@ Puis BILAN.md, section 5 :
 Préparer avant : `cd interface`, `npx ng build`, puis `python -m http.server 4200 --directory dist/greenskill/browser` et ouvrir `http://localhost:4200/`.
 > « L'interface n'appelle aucune IA : elle affiche le rapport de sentinelle.py, une salle du musée par fiche, et prépare le prompt à coller dans Claude Code. Le prompt rappelle la méthode du skill : décider, demander l'accord, mesurer. »
 
-Cliquer « Copier le prompt » (« ✓ Prompt copié ! »). Pour la démo, mettre dans `interface/public/rapport.json` le rapport du projet présenté.
+Pour montrer de **vrais projets** : bouton de chargement → `livraison/rapport-microblog.json` (salle « Château ORM »), puis `livraison/rapport-aspnetcore.json` (« Bibliothèque Surchargée »). Cliquer « Copier le prompt » (« ✓ Prompt copié ! »). Pour la démo, mettre dans `interface/public/rapport.json` le rapport du projet présenté.
 
 ## Plan B (si une commande échoue en direct)
 
