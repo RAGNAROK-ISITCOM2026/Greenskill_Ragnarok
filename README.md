@@ -51,24 +51,7 @@
 
 ### Architecture
 
-```mermaid
-flowchart LR
-    A[📁 Code du projet] -->|0 token| B(sentinelle.py)
-    B --> C[(rapport.json)]
-    C --> D[🏛️ Interface Angular<br/>Musée des 11 salles]
-    D -->|prompt prêt à coller| E{{Claude Code<br/>skill greenskill-analyser}}
-    C --> E
-    E -->|diff + accord du dev| F[✅ Code corrigé]
-    F --> G[📏 Mesure avant / après]
-    G --> H[📄 constat.md + ticket.py]
-    F --> I[🛡️ gardien.py<br/>hook git, 0 token]
-    I -.->|bloque les nouveaux gaspillages| A
-
-    classDef free fill:#0f2a24,stroke:#00a888,color:#e6edf3
-    classDef ai fill:#211c3d,stroke:#9887ef,color:#e6edf3
-    class B,I,D free
-    class E ai
-```
+<img src="docs/assets/architecture.svg" alt="Architecture : code du projet, sentinelle.py, rapport.json, interface Angular, skill Claude Code, code corrigé, mesure, constat et ticket, gardien.py" width="100%"/>
 
 ---
 
