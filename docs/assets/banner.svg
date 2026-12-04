@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="320" viewBox="0 0 1280 320" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif">
+<defs>
+<linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#06120f"/><stop offset=".55" stop-color="#0b1f1a"/><stop offset="1" stop-color="#0d1117"/></linearGradient>
+<radialGradient id="glow" cx=".2" cy=".1" r=".7"><stop offset="0" stop-color="#00a888" stop-opacity=".35"/><stop offset="1" stop-color="#00a888" stop-opacity="0"/></radialGradient>
+<linearGradient id="leaf" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#3fd8b0"/><stop offset="1" stop-color="#00785f"/></linearGradient>
+<pattern id="dots" width="22" height="22" patternUnits="userSpaceOnUse"><circle cx="1" cy="1" r="1" fill="#1d3b33"/></pattern>
+</defs>
+<rect width="1280" height="320" rx="18" fill="url(#bg)"/>
+<rect width="1280" height="320" rx="18" fill="url(#dots)" opacity=".7"/>
+<rect width="1280" height="320" rx="18" fill="url(#glow)"/>
+<g transform="translate(64 58)">
+<path d="M28 0 C52 8 60 34 48 56 C38 72 16 74 4 66 C-4 44 4 12 28 0Z" fill="url(#leaf)"/>
+<path d="M8 64 C20 46 30 30 40 14" stroke="#06120f" stroke-width="3" fill="none" stroke-linecap="round"/>
+</g>
+<text x="138" y="96" fill="#e6edf3" font-size="46" font-weight="800" letter-spacing="-1">GreenSkill <tspan fill="#3fd8b0">Analyser</tspan></text>
+<text x="64" y="168" fill="#c9d1d9" font-size="24" font-weight="500">Le restaurateur de code : il détecte, corrige</text>
+<text x="64" y="200" fill="#c9d1d9" font-size="24" font-weight="500">et <tspan fill="#3fd8b0" font-weight="700">prouve</tspan> chaque économie de ressources.</text>
+<rect x="64" y="236" width="203" height="30" rx="15" fill="#0f2a24" stroke="#1f6f5c"/><text x="78" y="256" fill="#7ee2c5" font-size="13" font-weight="600">11 fiches de gaspillage</text><rect x="276.79999999999995" y="236" width="203" height="30" rx="15" fill="#0f2a24" stroke="#1f6f5c"/><text x="290.79999999999995" y="256" fill="#7ee2c5" font-size="13" font-weight="600">18 / 18 pièges détectés</text><rect x="489.5999999999999" y="236" width="172" height="30" rx="15" fill="#0f2a24" stroke="#1f6f5c"/><text x="503.5999999999999" y="256" fill="#7ee2c5" font-size="13" font-weight="600">Détection : 0 token</text><rect x="671.9999999999999" y="236" width="233" height="30" rx="15" fill="#0f2a24" stroke="#1f6f5c"/><text x="685.9999999999999" y="256" fill="#7ee2c5" font-size="13" font-weight="600">Python · JS/TS · React · C#</text>
+<text x="64" y="296" fill="#6e7d78" font-size="13">La Nuit de l'Info 2026 · Défi GreenSkill (Salvia Développement) · Équipe RAGNAROK</text>
+<rect x="900" y="72" width="328" height="200" rx="12" fill="#0d1117" stroke="#2b3b36"/>
+<circle cx="922" cy="90" r="5" fill="#e76624"/><circle cx="940" cy="90" r="5" fill="#d28e05"/><circle cx="958" cy="90" r="5" fill="#00a888"/>
+<text x="1206" y="94" fill="#6e7d78" font-size="10" text-anchor="end" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace">SQL-BOUCLE · certain</text>
+<text x="922" y="122" fill="#8b949e" font-size="14" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" xml:space="preserve"># avant : une requête par œuvre</text><text x="922" y="144" fill="#ff9b72" font-size="14" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" xml:space="preserve">- for o in oeuvres:</text><text x="922" y="166" fill="#ff9b72" font-size="14" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" xml:space="preserve">-     db.execute(SQL, (o.id,))</text><text x="922" y="188" fill="#8b949e" font-size="14" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" xml:space="preserve"></text><text x="922" y="210" fill="#8b949e" font-size="14" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" xml:space="preserve"># après : une seule requête</text><text x="922" y="232" fill="#3fd8b0" font-size="14" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" xml:space="preserve">+ db.execute(SQL_IN, ids)</text><text x="922" y="254" fill="#8b949e" font-size="14" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" xml:space="preserve"></text><text x="922" y="276" fill="#e6edf3" font-size="14" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" xml:space="preserve">  2 001 requêtes → 1</text>
+</svg>
